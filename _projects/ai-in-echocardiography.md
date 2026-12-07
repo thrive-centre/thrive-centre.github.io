@@ -20,10 +20,11 @@ ecosystem:
     title: "Biobank"
     link: "/datasets/"
     excerpt: "Data and expert annotations for echocardiography research."
-  - image_path: /assets/images/projects/istockphoto-2194245609-612x612.jpg
+  - image_path: /assets/images/projects/scannote-card.jpg
     alt: "ScanNote"
     title: "ScanNote"
-    excerpt: "Annotation platform for medical imaging. Coming soon."
+    link: "https://scannote.net/"
+    excerpt: "Image annotation and expert ranking for medical imaging. Clinicians can sign up."
   - image_path: /assets/images/projects/istockphoto-2147671579-612x612.jpg
     alt: "EchoForge"
     title: "EchoForge"

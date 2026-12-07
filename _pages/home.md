@@ -57,6 +57,14 @@ feature_row:
     link: "https://alumni.uwl.ac.uk/donate-now"
 gallery_items:
 
+  - title: "Congratulations on PhD graduation"
+    description: "THRIVE congratulates <a href='https://www.linkedin.com/in/sama-pirkalkhoran-b24a8754/'>Dr Sama PirKalkhoran</a> and <a href='https://www.linkedin.com/in/wiktoria-roksana-grabowska-5124881a9/'>Dr Wiktoria Grabowska</a> on their PhD graduation. They are the first lab-based PhD graduates from THRIVE and the School of Medicine and Biosciences at the University of West London."
+    short_description: "PhD graduation at THRIVE."
+    type: "image"
+    url: "/assets/images/landing_page/sama_wiktoria_graduation.jpg"
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7535704633399230464/"
+    thumbnail: "/assets/images/landing_page/sama_wiktoria_graduation.jpg"
+
   - title: "EchoLearn begins Phase 1 clinical evaluation"
     description: "Medical students and cardiology registrars at Hammersmith Hospital have begun supervised scanning sessions using EchoLearn, an AI-assisted platform developed at UWL's THRIVE Centre to support echocardiography training."
     short_description: ""

@@ -127,7 +127,7 @@ gallery_items:
     thumbnail: "assets/images/landing_page/patty_phd_post.jpg"
 
   - title: "Congratulations on PhD defence"
-    description: "THRIVE congratulates <a href='https://www.linkedin.com/in/wiktoria-roksana-grabowska-5124881a9/'>Dr Viktoria Grabowska</a> on successfully passing her PhD viva, recognising her achievement and the dedication of doctoral researchers and supervisors within the Centre."
+    description: "THRIVE congratulates <a href='https://www.linkedin.com/in/wiktoria-roksana-grabowska-5124881a9/'>Dr Wiktoria Grabowska</a> on successfully passing her PhD viva, recognising her achievement and the dedication of doctoral researchers and supervisors within the Centre."
     short_description: "PhD completion at THRIVE."
     type: "image"
     url: "assets/images/landing_page/wiktoria_phd.jpg"
@@ -135,7 +135,7 @@ gallery_items:
     thumbnail: "assets/images/landing_page/wiktoria_phd.jpg"
 
   - title: "Congratulations on PhD defence"
-    description: "THRIVE congratulates <a href='https://www.linkedin.com/in/dr-hamid-heidari-kashkooli-85380581/'>Dr Hamid Heidari</a> on successfully defending his PhD, recognising her achievement and contribution to the Centre."
+    description: "THRIVE congratulates <a href='https://www.linkedin.com/in/dr-hamid-heidari-kashkooli-85380581/'>Dr Hamid Heidari</a> on successfully defending his PhD, recognising his achievement and contribution to the Centre."
     short_description: "PhD defence at THRIVE."
     type: "image"
     url: "assets/images/landing_page/hamid_phd.jpeg"

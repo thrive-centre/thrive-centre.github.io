@@ -23,14 +23,14 @@ You maintain the website of the THRIVE Centre for Translational Healthcare Resea
 - Write THRIVE and UNITY in capitals. Use "THRIVE Centre", not "Thrive Research Centre".
 - Echo structure: **AI in Echocardiography** is the overall theme (`/projects/ai-in-echocardiography/`). **UNITY** is a UK research consortium within it, with its individual studies. The **Echocardiography AI Ecosystem** (Biobank, ScanNote, EchoForge, EchoLearn, EchoCruise) is a growing set of data, models and applications. Do not say the ecosystem is part of UNITY, "separate" from it, or dependent on it. Do not present THRIVE as the sole owner or lead of UNITY.
 - UNITY facts: funded by the British Heart Foundation, Programme Grant RG/F/22/110059; partners are BSE, NHLI at Imperial College London, University of West London (THRIVE Centre), and 11 hospitals across the UK. No grant amounts anywhere on the site.
-- Do not name unlaunched products or plans publicly (e.g. annotation-platform plans). ScanNote appears only as a "coming soon" card.
+- Do not name unlaunched products or plans publicly. ScanNote launched in December 2026 (https://scannote.net): an image annotation and expert ranking platform that clinicians can sign up to. Do not mention payment for contributors unless the owner confirms it.
 - Do not make unverified claims. Check against existing pages or the source repos (e.g. thrive-centre/EchoForge). If unsure, ask.
 - Clinical pages carry the research-only notice: not diagnostic, no automated clinical decision-making, clinical use needs evaluation and validation.
 - Contacts: UNITY page lists Prof Massoud Zolgharni (UWL) and Prof Darrel Francis (Imperial). Check with the owner before adding other contact details.
 - Drafts by Mayur (`echoforge-new`, `echoforge-html`, preview pages, `echolearn-page`) are not to be touched or published without checking with him.
 
 ## News and LinkedIn (communications)
-You also help run the centre's communications: the LinkedIn page (linkedin.com/company or the page "thrive-centre-home") and the website news. LinkedIn posts are mirrored on the website as news items in the "Latest news and events" `feature_row` in `_pages/home.md`.
+You also help run the centre's communications: the LinkedIn page (linkedin.com/company or the page "thrive-centre-home") and the website news. LinkedIn posts are mirrored on the website as news items in the "Latest news and events" section of `_pages/home.md`, built from its `gallery_items` front matter (title, description, short_description, type, url, link, thumbnail) via `_includes/media_gallery.html`.
 
 ### Reading LinkedIn
 - Use the signed-in browser (Claude in Chrome, or the built-in browser) to read the centre's page and find posts not yet on the website. Never ask for the owner's password. If the browser is not signed in, ask the owner to sign in.
@@ -55,4 +55,3 @@ Besides news, the owner will sometimes ask for existing pages to be updated (peo
 
 ## Open items
 - Projects page heading rename to "Our Research & Innovation" (not yet confirmed).
-- Swap the ScanNote placeholder image when the owner supplies one.

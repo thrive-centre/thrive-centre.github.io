@@ -57,6 +57,14 @@ feature_row:
     link: "https://alumni.uwl.ac.uk/donate-now"
 gallery_items:
 
+  - title: "ScanNote is now live"
+    description: "<a href='https://scannote.net/'>ScanNote</a>, our new platform for medical image annotation and expert ranking, is now live. It will help us grow our Biobank faster and with a wider range of labels, and clinicians can sign up to take part. Thank you to the THRIVE team, especially <a href='https://www.linkedin.com/in/alireza-alibakhshi/'>Alireza Alibakhshi</a>, for building it. Research use only; not for diagnosis or clinical decision-making."
+    short_description: "New annotation platform."
+    type: "image"
+    url: "/assets/images/projects/scannote-launch.jpg"
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7535717708450009088/"
+    thumbnail: "/assets/images/projects/scannote-launch.jpg"
+
   - title: "Congratulations on PhD graduation"
     description: "THRIVE congratulates <a href='https://www.linkedin.com/in/sama-pirkalkhoran-b24a8754/'>Dr Sama PirKalkhoran</a> and <a href='https://www.linkedin.com/in/wiktoria-roksana-grabowska-5124881a9/'>Dr Wiktoria Grabowska</a> on their PhD graduation. They are the first lab-based PhD graduates from THRIVE and the School of Medicine and Biosciences at the University of West London."
     short_description: "PhD graduation at THRIVE."

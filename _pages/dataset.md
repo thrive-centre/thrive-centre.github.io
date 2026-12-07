@@ -72,6 +72,10 @@ Accessible across **Safari (macOS/iOS)** and **Chrome (Windows/Linux/Android)**.
 Secure Google login required.  
 👉 [unityimaging.net](https://unityimaging.net)  
 
+**ScanNote**  
+Our new platform for image annotation and expert ranking, adding new features to help us grow the Biobank with a wider range of labels. Clinicians can sign up.  
+👉 [scannote.net](https://scannote.net)  
+
 ---
 
 ## Who Should Participate?  

@@ -57,6 +57,14 @@ feature_row:
     link: "https://alumni.uwl.ac.uk/donate-now"
 gallery_items:
 
+  - title: "THRIVE Christmas lunch"
+    description: "The THRIVE team got together for our Christmas lunch, a lovely way to round off a busy year. Thank you to everyone who has contributed to the centre this year, and a special thank you to <a href='https://www.linkedin.com/in/patricia-fernandes-05770678/'>Patricia Fernandes</a> for organising the Secret Santa! Wishing you all a merry Christmas and a happy and successful 2027."
+    short_description: "Season's greetings from THRIVE."
+    type: "image"
+    url: "/assets/images/landing_page/christmas_lunch_2026.jpg"
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7536509983241338882/"
+    thumbnail: "/assets/images/landing_page/christmas_lunch_2026.jpg"
+
   - title: "ScanNote is now live"
     description: "<a href='https://scannote.net/'>ScanNote</a>, our new platform for medical image annotation and expert ranking, is now live. It will help us grow our Biobank faster and with a wider range of labels, and clinicians can sign up to take part. Thank you to the THRIVE team, especially <a href='https://www.linkedin.com/in/alireza-alibakhshi/'>Alireza Alibakhshi</a>, for building it. Research use only; not for diagnosis or clinical decision-making."
     short_description: "New annotation platform."

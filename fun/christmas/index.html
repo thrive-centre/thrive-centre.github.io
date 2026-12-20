@@ -29,953 +29,1493 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎄 Merry Christmas! 🎅</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Arial', sans-serif;
-            overflow: hidden;
-            background: linear-gradient(to bottom, #0a1931 0%, #1e3a5f 50%, #2c5f8d 100%);
             height: 100vh;
-            position: relative;
+            height: 100dvh;
+            overflow: hidden;
+            background: #0b1d33;
+            color: #fdf6e6;
+            font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
         }
 
-        /* بارش برف */
-        .snowflake {
-            position: absolute;
-            top: -10px;
-            color: white;
-            font-size: 1em;
-            animation: fall linear infinite;
-            opacity: 0.8;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-        }
-
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
-        }
-
-        /* کانتینر اصلی */
-        .scene {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        /* زمین برفی */
-        .ground {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 150px;
-            background: linear-gradient(to bottom, #ffffff 0%, #e8f4f8 100%);
-            border-radius: 0 0 50% 50% / 0 0 20px 20px;
-        }
-
-        /* ماه */
-        .moon {
-            position: absolute;
-            top: 50px;
-            right: 100px;
-            width: 100px;
-            height: 100px;
-            background: #fef9c7;
-            border-radius: 50%;
-            box-shadow: 0 0 40px #fef9c7, 0 0 80px rgba(254, 249, 199, 0.5);
-            animation: glow 3s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-
-        /* ستاره‌ها */
-        .stars {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 60%;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 2s ease-in-out infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* درخت کریسمس */
-        .christmas-tree {
-            position: relative;
-            margin-bottom: 150px;
-            z-index: 10;
-        }
-
-        .tree-part {
-            width: 0;
-            height: 0;
-            border-style: solid;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tree-part-1 {
-            border-width: 0 60px 80px 60px;
-            border-color: transparent transparent #2d5016 transparent;
-            margin-bottom: -20px;
-        }
-
-        .tree-part-2 {
-            border-width: 0 80px 100px 80px;
-            border-color: transparent transparent #3a6b1f transparent;
-            margin-bottom: -20px;
-        }
-
-        .tree-part-3 {
-            border-width: 0 100px 120px 100px;
-            border-color: transparent transparent #2d5016 transparent;
-        }
-
-        .tree-trunk {
-            width: 40px;
-            height: 50px;
-            background: #6b4423;
-            margin: 0 auto;
-            border-radius: 0 0 5px 5px;
-        }
-
-        .tree-star {
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #ffd700;
-            font-size: 40px;
-            animation: star-pulse 1s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px #ffd700);
-        }
-
-        @keyframes star-pulse {
-            0%, 100% { transform: translateX(-50%) scale(1); }
-            50% { transform: translateX(-50%) scale(1.2); }
-        }
-
-        /* چراغ‌های درخت */
-        .light {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            animation: blink 1.5s ease-in-out infinite;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        .light-red { background: #ff0000; box-shadow: 0 0 10px #ff0000; }
-        .light-blue { background: #0066ff; box-shadow: 0 0 10px #0066ff; animation-delay: 0.5s; }
-        .light-yellow { background: #ffff00; box-shadow: 0 0 10px #ffff00; animation-delay: 1s; }
-        .light-green { background: #00ff00; box-shadow: 0 0 10px #00ff00; animation-delay: 0.75s; }
-
-        /* سورتمه با بابانوئل و گوزن‌ها */
-        .santa-sleigh-container {
-            position: absolute;
-            bottom: 60%;
-            display: flex;
-            align-items: flex-end;
-            gap: 10px;
-            z-index: 50;
-            transition: none;
-        }
-
-        /* گوزن‌ها */
-        .reindeer {
-            position: relative;
-            animation: reindeer-run 0.3s ease-in-out infinite;
-        }
-
-        @keyframes reindeer-run {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .reindeer-body {
-            width: 70px;
-            height: 50px;
-            background: #8b4513;
-            border-radius: 40px;
-            position: relative;
-        }
-
-        .reindeer-head {
-            width: 40px;
-            height: 40px;
-            background: #8b4513;
-            border-radius: 50%;
-            position: absolute;
-            top: -10px;
-            right: -30px;
-        }
-
-        .reindeer-nose {
-            width: 12px;
-            height: 12px;
-            background: #ff0000;
-            border-radius: 50%;
-            position: absolute;
-            right: -8px;
-            top: 50%;
-            box-shadow: 0 0 15px #ff0000;
-            animation: nose-glow 1s ease-in-out infinite;
-        }
-
-        .reindeer-eye {
-            width: 4px;
-            height: 4px;
-            background: #000;
-            border-radius: 50%;
-            position: absolute;
-            right: 5px;
-            top: 35%;
-        }
-
-        @keyframes nose-glow {
-            0%, 100% { box-shadow: 0 0 15px #ff0000; }
-            50% { box-shadow: 0 0 25px #ff0000, 0 0 35px #ff0000; }
-        }
-
-        .reindeer-antler {
-            position: absolute;
-            width: 3px;
-            height: 25px;
-            background: #6b4423;
-            top: -20px;
-        }
-
-        .reindeer-antler-left { left: 5px; transform: rotate(-30deg); }
-        .reindeer-antler-right { right: 5px; transform: rotate(30deg); }
-
-        .reindeer-antler-branch {
-            position: absolute;
-            width: 2px;
-            height: 10px;
-            background: #6b4423;
-            top: 8px;
-        }
-
-        .branch-left { left: -5px; transform: rotate(-45deg); }
-        .branch-right { right: -5px; transform: rotate(45deg); }
-
-        .reindeer-legs {
-            position: absolute;
-            width: 6px;
-            height: 25px;
-            background: #6b4423;
-            border-radius: 5px;
-            bottom: -25px;
-        }
-
-        .leg-1 { left: 5px; }
-        .leg-2 { left: 18px; animation: leg-move 0.3s ease-in-out infinite; }
-        .leg-3 { right: 18px; animation: leg-move 0.3s ease-in-out infinite 0.15s; }
-        .leg-4 { right: 5px; }
-
-        @keyframes leg-move {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        /* هدایا */
-        .gifts {
-            position: absolute;
-            bottom: 150px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 20px;
-            z-index: 5;
-        }
-
-        .gift {
-            width: 50px;
-            height: 50px;
-            position: relative;
-            animation: gift-appear 2s ease-in-out infinite;
-        }
-
-        @keyframes gift-appear {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .gift-box {
+        /* بوم اصلی صحنه */
+        #scene {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
-            border-radius: 5px;
+            display: block;
+            touch-action: manipulation;
         }
-
-        .gift-1 { background: #ff4444; animation-delay: 0s; }
-        .gift-2 { background: #44ff44; animation-delay: 0.5s; }
-        .gift-3 { background: #4444ff; animation-delay: 1s; }
-
-        .gift-bow {
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: #ffd700;
-            border-radius: 50%;
-        }
-
-        .gift-bow::before,
-        .gift-bow::after {
-            content: '';
-            position: absolute;
-            width: 15px;
-            height: 15px;
-            background: #ffd700;
-            border-radius: 50%;
-            top: 2px;
-        }
-
-        .gift-bow::before { left: -12px; }
-        .gift-bow::after { right: -12px; }
 
         /* متن */
         .message {
-            position: absolute;
-            top: 30px;
-            left: 50%;
-            transform: translateX(-50%);
+            position: relative;
+            z-index: 2;
+            padding: min(4vh, 36px) 20px 0;
             text-align: center;
-            color: white;
-            z-index: 100;
-            font-family: 'Georgia', serif;
+            pointer-events: none;
+            text-shadow: 0 2px 14px rgba(5, 15, 30, 0.75);
         }
 
         .message h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
-            animation: text-glow 2s ease-in-out infinite;
-        }
-
-        @keyframes text-glow {
-            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
-            50% { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.8); }
+            font-size: clamp(1.7rem, min(6vw, 9vh), 4.2rem);
+            font-weight: 600;
+            line-height: 1.1;
+            text-wrap: balance;
         }
 
         .message p {
-            font-size: 1.3em;
-            opacity: 0.9;
-            margin-bottom: 10px;
+            margin-top: 0.4em;
+            font-size: clamp(0.95rem, min(2.4vw, 3.4vh), 1.3rem);
         }
 
-        .thrive-text {
-            font-size: 1.5em;
-            font-weight: bold;
-        }
+        .message .thrive { color: #ffd479; font-weight: 700; letter-spacing: 0.06em; }
+        .message .countdown { font-variant-numeric: tabular-nums; color: #cfe3ef; }
 
-        .thrive-text .thrive {
-            color: #ffd700;
-            text-shadow: 
-                0 0 10px #ffd700,
-                0 0 20px #ffd700,
-                0 0 30px #ffd700,
-                0 0 40px #ff9900;
-            animation: thrive-glow 2s ease-in-out infinite;
+        /* دکمه موسیقی */
+        #music {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 3;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid rgba(23, 50, 77, 0.35);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #17324d;
+            font: inherit;
+            font-size: 1rem;
+            cursor: pointer;
         }
-
-        @keyframes thrive-glow {
-            0%, 100% { 
-                text-shadow: 
-                    0 0 10px #ffd700,
-                    0 0 20px #ffd700,
-                    0 0 30px #ffd700,
-                    0 0 40px #ff9900;
-            }
-            50% { 
-                text-shadow: 
-                    0 0 20px #ffd700,
-                    0 0 30px #ffd700,
-                    0 0 40px #ffd700,
-                    0 0 50px #ff9900,
-                    0 0 60px #ff9900;
+        /* صفحه‌های باریک: دکمه وسط پایین تا روی آدم‌برفی نیفتد */
+        @media (max-aspect-ratio: 11/10) {
+            #music {
+                right: auto;
+                left: 50%;
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                transform: translateX(-50%);
             }
         }
-
-        /* ابرهای برفی */
-        .cloud {
-            position: absolute;
-            animation: cloud-float 30s linear infinite;
-        }
-
-        .cloud::before,
-        .cloud::after {
-            content: '';
-            position: absolute;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-        }
-
-        /* دایره وسط (بزرگترین) */
-        .cloud::before {
-            width: 100%;
-            height: 100%;
-            left: 0;
-            bottom: 0;
-            z-index: 2;
-        }
-
-        /* دایره چپ (متوسط) */
-        .cloud::after {
-            width: 70%;
-            height: 70%;
-            left: -25%;
-            bottom: 0;
-            z-index: 1;
-        }
-
-        /* دایره راست (کوچک) */
-        .cloud-right {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            width: 55%;
-            height: 55%;
-            right: -20%;
-            bottom: 0;
-            z-index: 1;
-        }
-
-        .cloud-1 {
-            width: 100px;
-            height: 100px;
-            top: 100px;
-            left: -100px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-        }
-
-        .cloud-2 {
-            width: 120px;
-            height: 120px;
-            top: 150px;
-            left: -150px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            animation-delay: 10s;
-        }
-
-        .cloud-3 {
-            width: 80px;
-            height: 80px;
-            top: 80px;
-            left: -80px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            animation-delay: 20s;
-        }
-
-        @keyframes cloud-float {
-            from { transform: translateX(0); }
-            to { transform: translateX(calc(100vw + 200px)); }
-        }
-
-        /* درخت‌های کوچک پس‌زمینه */
-        .bg-tree {
-            position: absolute;
-            bottom: 150px;
-            width: 0;
-            height: 0;
-            border-style: solid;
-            opacity: 0.4;
-        }
-
-        .bg-tree-1 {
-            left: 50px;
-            border-width: 0 30px 60px 30px;
-            border-color: transparent transparent #2d5016 transparent;
-        }
-
-        .bg-tree-2 {
-            right: 100px;
-            border-width: 0 40px 80px 40px;
-            border-color: transparent transparent #3a6b1f transparent;
-        }
-
-        .bg-tree-3 {
-            left: 250px;
-            border-width: 0 25px 50px 25px;
-            border-color: transparent transparent #2d5016 transparent;
-        }
-
-        /* سورتمه */
-        .sleigh {
-            position: relative;
-            margin-left: 20px;
-            transform: scaleX(-1);
-        }
-
-        .sleigh-body {
-            width: 120px;
-            height: 50px;
-            background: #c41e3a;
-            border-radius: 15px 15px 15px 60px;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .sleigh-runner {
-            width: 130px;
-            height: 10px;
-            background: #ffd700;
-            border-radius: 50px;
-            position: absolute;
-            bottom: -18px;
-            left: -5px;
-        }
-
-        /* بابانوئل در سورتمه */
-        .santa-in-sleigh {
-            position: absolute;
-            top: -70px;
-            left: 60%;
-            transform: translateX(-50%) scaleX(-1);
-        }
-
-        .santa-head {
-            width: 40px;
-            height: 40px;
-            background: #ffdab9;
-            border-radius: 50%;
-            position: relative;
-            margin: 0 auto;
-        }
-
-        .santa-body {
-            width: 50px;
-            height: 60px;
-            background: #c41e3a;
-            border-radius: 0 0 25px 25px;
-            position: relative;
-            margin: 0 auto;
-            margin-top: -5px;
-        }
-
-        .santa-hat {
-            width: 50px;
-            height: 35px;
-            background: #c41e3a;
-            border-radius: 50% 50% 0 0;
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .santa-hat-ball {
-            width: 12px;
-            height: 12px;
-            background: white;
-            border-radius: 50%;
-            position: absolute;
-            top: -6px;
-            right: 5px;
-            animation: ball-bounce 0.5s ease-in-out infinite;
-        }
-
-        @keyframes ball-bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
-        }
-
-        .santa-beard {
-            width: 30px;
-            height: 22px;
-            background: white;
-            border-radius: 0 0 15px 15px;
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .santa-eyes {
-            width: 5px;
-            height: 5px;
-            background: #000;
-            border-radius: 50%;
-            position: absolute;
-            top: 12px;
-        }
-
-        .santa-eye-left { left: 10px; }
-        .santa-eye-right { right: 10px; }
-
-        .santa-nose {
-            width: 6px;
-            height: 6px;
-            background: #ff4444;
-            border-radius: 50%;
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            border: 1px solid #cc0000;
-        }
-
-        .santa-belt {
-            width: 50px;
-            height: 8px;
-            background: #000;
-            position: absolute;
-            top: 50%;
-        }
-
-        .santa-buckle {
-            width: 12px;
-            height: 12px;
-            background: #ffd700;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border: 2px solid #000;
-        }
-
-        .santa-arm {
-            width: 15px;
-            height: 35px;
-            background: #c41e3a;
-            border-radius: 10px;
-            position: absolute;
-            top: 10px;
-        }
-
-        .santa-arm-left {
-            left: -10px;
-            transform: rotate(-20deg);
-            animation: arm-wave 1s ease-in-out infinite;
-        }
-
-        .santa-arm-right {
-            right: -10px;
-            transform: rotate(20deg);
-        }
-
-        @keyframes arm-wave {
-            0%, 100% { transform: rotate(-20deg); }
-            50% { transform: rotate(-40deg); }
-        }
-
-        /* طناب اتصال */
-        .reins {
-            position: absolute;
-            height: 2px;
-            background: #8b4513;
-            top: 50%;
-            right: 100%;
-            width: 30px;
-        }
+        #music:hover { background: #fff; }
+        #music:focus-visible { outline: 3px solid #c8283c; outline-offset: 3px; }
     </style>
 </head>
 <body>
-    <!-- ماه -->
-    <div class="moon"></div>
-
-    <!-- ستاره‌ها -->
-    <div class="stars" id="stars"></div>
-
-    <!-- ابرها -->
-    <div class="cloud cloud-1">
-        <div class="cloud-right"></div>
-    </div>
-    <div class="cloud cloud-2">
-        <div class="cloud-right"></div>
-    </div>
-    <div class="cloud cloud-3">
-        <div class="cloud-right"></div>
-    </div>
-
-    <!-- سورتمه بابانوئل با گوزن‌ها -->
-    <div class="santa-sleigh-container" id="santaSleigh">
-        <!-- سورتمه با بابانوئل -->
-        <div class="sleigh">
-            <div class="santa-in-sleigh">
-                <div class="santa-head">
-                    <div class="santa-hat">
-                        <div class="santa-hat-ball"></div>
-                    </div>
-                    <div class="santa-eyes santa-eye-left"></div>
-                    <div class="santa-eyes santa-eye-right"></div>
-                    <div class="santa-nose"></div>
-                    <div class="santa-beard"></div>
-                </div>
-                <div class="santa-body">
-                    <div class="santa-arm santa-arm-left"></div>
-                    <div class="santa-arm santa-arm-right"></div>
-                    <div class="santa-belt">
-                        <div class="santa-buckle"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="sleigh-body"></div>
-            <div class="sleigh-runner"></div>
-        </div>
-
-        <!-- گوزن اول -->
-        <div class="reindeer">
-            <div class="reins"></div>
-            <div class="reindeer-body">
-                <div class="reindeer-legs leg-1"></div>
-                <div class="reindeer-legs leg-2"></div>
-                <div class="reindeer-legs leg-3"></div>
-                <div class="reindeer-legs leg-4"></div>
-            </div>
-            <div class="reindeer-head">
-                <div class="reindeer-nose"></div>
-                <div class="reindeer-eye"></div>
-                <div class="reindeer-antler reindeer-antler-left">
-                    <div class="reindeer-antler-branch branch-left"></div>
-                </div>
-                <div class="reindeer-antler reindeer-antler-right">
-                    <div class="reindeer-antler-branch branch-right"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- گوزن دوم -->
-        <div class="reindeer" style="animation-delay: 0.15s;">
-            <div class="reins"></div>
-            <div class="reindeer-body">
-                <div class="reindeer-legs leg-1"></div>
-                <div class="reindeer-legs leg-2"></div>
-                <div class="reindeer-legs leg-3"></div>
-                <div class="reindeer-legs leg-4"></div>
-            </div>
-            <div class="reindeer-head">
-                <div class="reindeer-eye"></div>
-                <div class="reindeer-antler reindeer-antler-left">
-                    <div class="reindeer-antler-branch branch-left"></div>
-                </div>
-                <div class="reindeer-antler reindeer-antler-right">
-                    <div class="reindeer-antler-branch branch-right"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <canvas id="scene" role="img" aria-label="A snowy village at night with a decorated Christmas tree, presents, a toy train, a nutcracker, gingerbread friends, candy canes, a waving snowman, and Santa's sleigh pulled by four reindeer across the northern lights."></canvas>
 
     <!-- متن -->
-    <div class="message">
-        <h1>🎄 Merry Christmas! 🎅</h1>
-        <p>Wishing you joy and happiness!</p>
-        <p class="thrive-text"><span class="thrive">THRIVE</span> centre</p>
-    </div>
+    <main class="message">
+        <h1>Merry Christmas!</h1>
+        <p>Wishing you joy and happiness from <span class="thrive">THRIVE</span> centre</p>
+        <p class="countdown" id="countdown"></p>
+    </main>
 
-    <!-- صحنه اصلی -->
-    <div class="scene">
-        <!-- درخت‌های پس‌زمینه -->
-        <div class="bg-tree bg-tree-1"></div>
-        <div class="bg-tree bg-tree-2"></div>
-        <div class="bg-tree bg-tree-3"></div>
-
-        <!-- درخت کریسمس -->
-        <div class="christmas-tree">
-            <div class="tree-star">⭐</div>
-            <div class="tree-part tree-part-1" id="tree1"></div>
-            <div class="tree-part tree-part-2" id="tree2"></div>
-            <div class="tree-part tree-part-3" id="tree3"></div>
-            <div class="tree-trunk"></div>
-        </div>
-
-        <!-- هدایا -->
-        <div class="gifts">
-            <div class="gift" style="margin-left: -180px; margin-bottom: 0;">
-                <div class="gift-box gift-1"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: -130px; margin-bottom: 0;">
-                <div class="gift-box gift-3"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: -80px; margin-bottom: 0;">
-                <div class="gift-box gift-2"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: -30px; margin-bottom: 0;">
-                <div class="gift-box gift-1"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: 20px; margin-bottom: 0;">
-                <div class="gift-box gift-3"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: 70px; margin-bottom: 0;">
-                <div class="gift-box gift-2"></div>
-                <div class="gift-bow"></div>
-            </div>
-            <div class="gift" style="margin-left: 120px; margin-bottom: 0;">
-                <div class="gift-box gift-1"></div>
-                <div class="gift-bow"></div>
-            </div>
-        </div>
-
-        <!-- زمین -->
-        <div class="ground"></div>
-    </div>
-
-    <!-- برف -->
-    <div id="snow"></div>
+    <button id="music" type="button" aria-pressed="false">Play music</button>
 
     <script>
-        // ایجاد ستاره‌ها
-        const starsContainer = document.getElementById('stars');
-        for (let i = 0; i < 100; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 60 + '%';
-            star.style.animationDelay = Math.random() * 2 + 's';
-            starsContainer.appendChild(star);
+    (() => {
+        'use strict';
+
+        // ---------- ابزارها ----------
+        const TAU = Math.PI * 2;
+        const rand = (a, b) => a + Math.random() * (b - a);
+        const pick = list => list[Math.floor(Math.random() * list.length)];
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        const canvas = document.getElementById('scene');
+        const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const WARM = '255,205,120';
+        const BULBS = ['255,84,84', '92,170,255', '255,206,84', '96,224,140', '255,140,220'];
+        const EDGE = 30; // حاشیه اضافه لایه‌ها برای حرکت پارالاکس
+
+        let W, H, S, dpr, maxDpr = 2;
+        let cx, baseY;                 // محل پایه درخت
+        let sky, mountains, village, ground, treeArt;
+        let stars = [], flakes = [], cabins = [], gifts = [], glints = [];
+        let particles = [], rockets = [], drops = [], smoke = [];
+        let lightMode = 0;             // 0 رنگی، 1 سفید گرم، 2 چشمک موجی
+        let parallax = 0, parallaxTarget = 0, gust = 0, lastPointerX = null;
+        let compact = false, shift = 22; // چیدمان صفحه باریک و مقدار پارالاکس زمین
+        let figures = [], lampX = -285;
+        let shooting = null, nextShooting = 5;
+        let now = 0;
+
+        // ساخت یک لایه از پیش رسم‌شده (مختصات بر حسب پیکسل CSS)
+        function layer(w, h, draw) {
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.ceil(w * dpr));
+            c.height = Math.max(1, Math.ceil(h * dpr));
+            const g = c.getContext('2d');
+            g.scale(dpr, dpr);
+            draw(g);
+            return { c, w: c.width / dpr, h: c.height / dpr };
+        }
+        const put = (l, x, y) => ctx.drawImage(l.c, x, y, l.w, l.h);
+
+        // هاله نور: یک بار ساخته و بارها استفاده می‌شود
+        const glowCache = {};
+        function glow(g, x, y, r, rgb, alpha) {
+            if (alpha <= 0 || r <= 0) return;
+            let c = glowCache[rgb];
+            if (!c) {
+                c = glowCache[rgb] = document.createElement('canvas');
+                c.width = c.height = 64;
+                const q = c.getContext('2d');
+                const grad = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+                grad.addColorStop(0, `rgba(${rgb},1)`);
+                grad.addColorStop(0.25, `rgba(${rgb},0.45)`);
+                grad.addColorStop(1, `rgba(${rgb},0)`);
+                q.fillStyle = grad;
+                q.fillRect(0, 0, 64, 64);
+            }
+            const old = g.globalAlpha;
+            g.globalAlpha = Math.min(1, alpha);
+            g.drawImage(c, x - r, y - r, r * 2, r * 2);
+            g.globalAlpha = old;
         }
 
-        // ایجاد بارش برف
-        const snowContainer = document.getElementById('snow');
-        const snowflakes = ['❄', '❅', '❆', '•', '∘'];
-        
-        function createSnowflake() {
-            const snowflake = document.createElement('div');
-            snowflake.className = 'snowflake';
-            snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
-            snowflake.style.left = Math.random() * 100 + '%';
-            snowflake.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
-            snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
-            snowflake.style.animationDelay = Math.random() * 5 + 's';
-            snowContainer.appendChild(snowflake);
-
-            // حذف برف بعد از سقوط
-            setTimeout(() => {
-                snowflake.remove();
-            }, 10000);
+        function oval(g, x, y, rx, ry, fill, rot = 0) {
+            g.fillStyle = fill;
+            g.beginPath();
+            g.ellipse(x, y, rx, ry, rot, 0, TAU);
+            g.fill();
         }
 
-        // ایجاد برف به صورت مداوم
-        setInterval(createSnowflake, 200);
+        function stroke(g, color, width, path) {
+            g.strokeStyle = color;
+            g.lineWidth = width;
+            g.beginPath();
+            path(g);
+            g.stroke();
+        }
 
-        // اضافه کردن چراغ‌های رنگی به درخت
-        const colors = ['light-red', 'light-blue', 'light-yellow', 'light-green'];
-        const christmasTree = document.querySelector('.christmas-tree');
-        
-        // موقعیت‌های قسمت‌های مختلف درخت (از بالا به پایین)
-        const treeLevels = [
-            { top: 40, width: 120, lights: 6 },   // بالا
-            { top: 100, width: 160, lights: 8 },  // وسط بالا
-            { top: 160, width: 200, lights: 10 }, // وسط
-            { top: 230, width: 240, lights: 12 }, // پایین
-        ];
-        
-        treeLevels.forEach((level, levelIndex) => {
-            for (let i = 0; i < level.lights; i++) {
-                const light = document.createElement('div');
-                light.className = 'light ' + colors[Math.floor(Math.random() * colors.length)];
-                
-                // موقعیت افقی (توزیع در عرض درخت)
-                const xOffset = (i / level.lights - 0.5) * level.width * 0.8;
-                const yOffset = Math.random() * 40 - 20; // تغییرات عمودی
-                
-                light.style.left = `calc(50% + ${xOffset}px)`;
-                light.style.top = (level.top + yOffset) + 'px';
-                light.style.animationDelay = Math.random() * 1.5 + 's';
-                
-                christmasTree.appendChild(light);
+        // ---------- شکل زمین ----------
+        const villageY = x => H * 0.665 + Math.sin(x / W * 5 + 0.6) * H * 0.022 + Math.sin(x / W * 11) * H * 0.008;
+        const groundY = x => H * 0.765 - Math.sin(x / W * Math.PI) * H * 0.02 + Math.sin(x / W * 8 + 2) * H * 0.008;
+
+        // ---------- لایه‌های ثابت ----------
+        function pine(g, x, y, h, color, snow) {
+            const tiers = 5;
+            g.fillStyle = color;
+            g.fillRect(x - h * 0.03, y - h * 0.12, h * 0.06, h * 0.14);
+            for (let i = 0; i < tiers; i++) {
+                const top = y - h + i * h * 0.16;
+                const bottom = top + h * 0.28;
+                const half = h * (0.09 + i * 0.045);
+                g.fillStyle = color;
+                g.beginPath();
+                g.moveTo(x, top);
+                g.quadraticCurveTo(x + half * 0.35, bottom - h * 0.07, x + half, bottom);
+                g.quadraticCurveTo(x, bottom - h * 0.05, x - half, bottom);
+                g.quadraticCurveTo(x - half * 0.35, bottom - h * 0.07, x, top);
+                g.fill();
+                g.fillStyle = snow;
+                g.beginPath();
+                g.moveTo(x, top);
+                g.quadraticCurveTo(x - half * 0.35, bottom - h * 0.07, x - half, bottom);
+                g.quadraticCurveTo(x - half * 0.3, bottom - h * 0.08, x, top);
+                g.fill();
+            }
+        }
+
+        function drawSky(g) {
+            const grad = g.createLinearGradient(0, 0, 0, H * 0.75);
+            grad.addColorStop(0, '#07142b');
+            grad.addColorStop(0.5, '#123a5a');
+            grad.addColorStop(1, '#4d7f95');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, W, H);
+            for (let i = 0; i < W * H / 4500; i++) {
+                const y = Math.random() ** 1.5 * H * 0.6;
+                g.fillStyle = `rgba(235,244,255,${rand(0.2, 0.7) * (1 - y / H)})`;
+                g.beginPath();
+                g.arc(rand(0, W), y, rand(0.4, 1), 0, TAU);
+                g.fill();
+            }
+            // ماه
+            const r = 44 * S, mx = W * 0.85, my = compact ? H * 0.34 : H * 0.18;
+            glow(g, mx, my, r * 5, '255,240,205', 0.35);
+            const moon = g.createRadialGradient(mx - r * 0.3, my - r * 0.3, r * 0.1, mx, my, r);
+            moon.addColorStop(0, '#fffbee');
+            moon.addColorStop(1, '#eadfbd');
+            oval(g, mx, my, r, r, moon);
+            [[-0.35, -0.2, 0.2], [0.3, 0.1, 0.26], [-0.1, 0.45, 0.15], [0.2, -0.5, 0.12], [-0.55, 0.25, 0.1]]
+                .forEach(([x, y, q]) => oval(g, mx + x * r, my + y * r, q * r, q * r, 'rgba(176,160,120,0.22)'));
+        }
+
+        function drawMountains(g) {
+            const peaks = [[-0.05, 0.6], [0.08, 0.47], [0.2, 0.58], [0.33, 0.44], [0.47, 0.57], [0.62, 0.46], [0.74, 0.56], [0.88, 0.42], [1.05, 0.58]];
+            const X = v => EDGE + v * W;
+            const fill = g.createLinearGradient(0, H * 0.42, 0, H * 0.7);
+            fill.addColorStop(0, '#39627f');
+            fill.addColorStop(1, '#6f9bac');
+            g.fillStyle = fill;
+            g.beginPath();
+            g.moveTo(0, H);
+            peaks.forEach(([x, y]) => g.lineTo(X(x), y * H));
+            g.lineTo(W + EDGE * 2, H);
+            g.fill();
+            // برف قله‌ها
+            [1, 3, 5, 7].forEach(i => {
+                const [x, y] = peaks[i], [lx, ly] = peaks[i - 1], [rx, ry] = peaks[i + 1];
+                const at = (ax, ay, t) => [X(x + (ax - x) * t), (y + (ay - y) * t) * H];
+                const a = at(lx, ly, 0.45), b = at(rx, ry, 0.5), px = X(x), py = y * H;
+                g.fillStyle = 'rgba(226,240,248,0.75)';
+                g.beginPath();
+                g.moveTo(px, py);
+                g.lineTo(a[0], a[1]);
+                g.lineTo(px + (a[0] - px) * 0.45, py + (a[1] - py) * 0.75);
+                g.lineTo(px, py + (b[1] - py) * 1.15);
+                g.lineTo(px + (b[0] - px) * 0.5, py + (b[1] - py) * 0.75);
+                g.lineTo(b[0], b[1]);
+                g.fill();
+            });
+        }
+
+        function cabin(g, c) {
+            const { x, y, w } = c, h = w * 0.5;
+            g.save();
+            g.translate(x + EDGE, y);
+            // دودکش
+            g.fillStyle = '#6d4a40';
+            g.fillRect(w * 0.2, -h * 1.75, w * 0.12, h * 0.7);
+            g.fillStyle = '#f2f8fb';
+            g.fillRect(w * 0.18, -h * 1.82, w * 0.16, h * 0.12);
+            // دیوار چوبی
+            g.fillStyle = c.color;
+            g.fillRect(-w / 2, -h, w, h + 6);
+            for (let i = 1; i < 6; i++) {
+                g.fillStyle = 'rgba(0,0,0,0.16)';
+                g.fillRect(-w / 2, -h + i * h / 6, w, 1.2);
+            }
+            // سقف برفی
+            g.fillStyle = '#eef6fa';
+            g.beginPath();
+            g.moveTo(-w * 0.62, -h * 0.92);
+            g.quadraticCurveTo(-w * 0.3, -h * 1.45, 0, -h * 1.95);
+            g.quadraticCurveTo(w * 0.3, -h * 1.45, w * 0.62, -h * 0.92);
+            g.quadraticCurveTo(w * 0.3, -h * 0.82, 0, -h * 0.95);
+            g.quadraticCurveTo(-w * 0.3, -h * 0.82, -w * 0.62, -h * 0.92);
+            g.fill();
+            // در و پنجره‌ها
+            g.fillStyle = '#46291f';
+            g.fillRect(-w * 0.09, -h * 0.62, w * 0.18, h * 0.62);
+            stroke(g, '#2f7d5c', w * 0.03, p => p.arc(0, -h * 0.42, w * 0.05, 0, TAU));
+            oval(g, 0, -h * 0.42 + w * 0.05, w * 0.02, w * 0.015, '#d9303f');
+            [-0.3, 0.3].forEach(q => {
+                const ww = w * 0.2, wh = h * 0.36;
+                g.fillStyle = '#ffd98a';
+                g.fillRect(q * w - ww / 2, -h * 0.66, ww, wh);
+                g.fillStyle = c.color;
+                g.fillRect(q * w - 0.8, -h * 0.66, 1.6, wh);
+                g.fillRect(q * w - ww / 2, -h * 0.66 + wh / 2 - 0.8, ww, 1.6);
+            });
+            g.restore();
+        }
+
+        function drawVillage(g) {
+            const total = W + EDGE * 2;
+            for (let x = 0; x < total; x += rand(13, 26) * S) {
+                pine(g, x, villageY(x - EDGE) + 8, rand(50, 105) * S, '#1f4a56', 'rgba(205,228,236,0.55)');
+            }
+            const fill = g.createLinearGradient(0, H * 0.63, 0, H * 0.82);
+            fill.addColorStop(0, '#d3e5ee');
+            fill.addColorStop(1, '#8fb4c8');
+            g.fillStyle = fill;
+            g.beginPath();
+            g.moveTo(0, H);
+            for (let x = 0; x <= total + 8; x += 8) g.lineTo(x, villageY(x - EDGE));
+            g.lineTo(total, H);
+            g.fill();
+            cabins.forEach(c => cabin(g, c));
+        }
+
+        function drawGround(g) {
+            const total = W + EDGE * 2;
+            const fill = g.createLinearGradient(0, H * 0.74, 0, H);
+            fill.addColorStop(0, '#f6fbfd');
+            fill.addColorStop(0.45, '#d9e9f2');
+            fill.addColorStop(1, '#a9c7d9');
+            g.fillStyle = fill;
+            g.beginPath();
+            g.moveTo(0, H);
+            for (let x = 0; x <= total + 8; x += 8) g.lineTo(x, groundY(x - EDGE));
+            g.lineTo(total, H);
+            g.fill();
+            // کاج‌های نزدیک در دو طرف
+            const sides = compact ? [[0.01, 150], [0.99, 160]] : [[0.015, 230], [0.075, 165], [0.93, 170], [0.99, 240]];
+            sides.forEach(([x, h]) => pine(g, EDGE + x * W, groundY(x * W) + 14 * S, h * S, '#163c43', 'rgba(232,244,249,0.85)'));
+        }
+
+        // ---------- درخت کریسمس ----------
+        const treeR = t => 150 * Math.pow(1 - t, 0.9) + 5;
+        const treeY = t => -45 - 375 * t;
+
+        // شاخه‌ها یکی‌یکی و از پشت به جلو کشیده می‌شوند تا حجم سه‌بعدی داشته باشند
+        function drawTree(g) {
+            g.scale(S, S);
+            g.translate(200, 460);
+            g.lineCap = 'round';
+            const bark = g.createLinearGradient(-16, 0, 16, 0);
+            bark.addColorStop(0, '#3a2419');
+            bark.addColorStop(0.4, '#7c5138');
+            bark.addColorStop(1, '#2e1b13');
+            g.fillStyle = bark;
+            g.fillRect(-15, -70, 30, 72);
+            g.fillStyle = '#0c2c22';
+            g.beginPath();
+            g.moveTo(0, -425);
+            g.lineTo(118, -62);
+            g.quadraticCurveTo(0, -30, -118, -62);
+            g.fill();
+
+            const tiers = 12;
+            for (let k = 0; k < tiers; k++) {
+                const t = k / tiers;
+                const R = treeR(t) * 1.08, y0 = treeY(t) - 26;
+                const count = Math.round(34 - 20 * t);
+                const branches = [];
+                for (let i = 0; i < count; i++) branches.push((i + rand(-0.3, 0.3)) / count * TAU);
+                branches.sort((a, b) => Math.sin(a) - Math.sin(b));
+                branches.forEach(a => {
+                    const front = (Math.sin(a) + 1) / 2;
+                    const ex = Math.cos(a) * R * rand(0.9, 1.05);
+                    const ey = y0 + 12 + 24 * (1 - t) + Math.sin(a) * R * 0.2;
+                    const mx = ex * 0.55, my = y0 + (ey - y0) * 0.25;
+                    const steps = 13;
+                    for (let j = 2; j <= steps; j++) {
+                        const u = j / steps, v = 1 - u;
+                        const x = 2 * v * u * mx + u * u * ex;
+                        const y = v * v * y0 + 2 * v * u * my + u * u * ey;
+                        const dir = Math.atan2(2 * v * (my - y0) + 2 * u * (ey - my), 2 * v * mx + 2 * u * (ex - mx));
+                        const len = (15 - 7 * u) * (0.65 + 0.35 * (1 - t));
+                        const light = 11 + front * 12 + u * 11 + rand(-2, 3);
+                        g.strokeStyle = `hsl(${rand(148, 160)},${38 + front * 8}%,${light}%)`;
+                        g.lineWidth = 1.7;
+                        g.beginPath();
+                        [-0.75, 0.75].forEach(q => {
+                            g.moveTo(x, y);
+                            g.lineTo(x + Math.cos(dir + q) * len, y + Math.sin(dir + q) * len);
+                        });
+                        g.stroke();
+                    }
+                    // برف روی نوک شاخه‌ها
+                    if (front > 0.3 && Math.random() < 0.6) {
+                        oval(g, ex * 0.88, ey - 4, rand(5, 11) * (1 - t * 0.5), rand(1.8, 3.2), 'rgba(240,248,252,0.88)', Math.atan2(ey - my, ex - mx) * 0.3);
+                    }
+                });
+            }
+        }
+
+        // نوارِ چراغ مارپیچ که آرام دور درخت می‌چرخد
+        const BULB_COUNT = 110;
+        function drawBulbs(front) {
+            for (let i = 0; i < BULB_COUNT; i++) {
+                const t = i / BULB_COUNT * 0.95;
+                const a = t * TAU * 7 + now * 0.18;
+                const z = Math.sin(a);
+                if ((z > 0) !== front) continue;
+                const R = treeR(t) * 0.97;
+                const x = Math.cos(a) * R, y = treeY(t) + z * R * 0.2;
+                const rgb = lightMode === 1 ? WARM : BULBS[i % BULBS.length];
+                let power = 0.75 + 0.25 * Math.sin(now * 2.2 + i * 1.9);
+                if (lightMode === 2) power = 0.25 + 0.75 * Math.max(0, Math.sin(now * 3.5 - i * 0.35));
+                if (!front) power *= 0.35;
+                ctx.globalCompositeOperation = 'lighter';
+                glow(ctx, x, y, 15, rgb, power * 0.75);
+                ctx.globalCompositeOperation = 'source-over';
+                if (front) {
+                    ctx.globalAlpha = 0.45 + power * 0.55;
+                    oval(ctx, x, y, 2.6, 3.2, `rgb(${rgb})`);
+                    oval(ctx, x - 0.7, y - 1, 1, 1.2, '#fff');
+                    ctx.globalAlpha = 1;
+                }
+            }
+        }
+
+        const baubles = [
+            [0.04, 0.5], [0.05, 1.15], [0.03, 1.9], [0.06, 2.65], [0.2, 0.75], [0.18, 1.5], [0.21, 2.3], [0.34, 0.45],
+            [0.36, 1.2], [0.33, 2], [0.37, 2.75], [0.5, 0.8], [0.52, 1.7], [0.49, 2.45], [0.66, 1.1], [0.65, 2.1], [0.8, 1.6]
+        ].map(([t, a], i) => ({
+            x: Math.cos(a) * treeR(t) * 0.9,
+            y: treeY(t) + Math.sin(a) * treeR(t) * 0.2,
+            r: 9 - t * 4,
+            color: [['#ff8d86', '#b3172c'], ['#ffe9ab', '#c18a1e'], ['#d8f0ff', '#3d7fae']][i % 3],
+            phase: i * 1.7
+        }));
+
+        function drawBaubles() {
+            baubles.forEach(b => {
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                ctx.rotate(Math.sin(now * 1.4 + b.phase) * 0.14);
+                stroke(ctx, '#d9b45a', 1, p => { p.moveTo(0, 0); p.lineTo(0, 6); });
+                const cy = 6 + b.r;
+                const g = ctx.createRadialGradient(-b.r * 0.35, cy - b.r * 0.35, b.r * 0.1, 0, cy, b.r);
+                g.addColorStop(0, b.color[0]);
+                g.addColorStop(1, b.color[1]);
+                oval(ctx, 0, cy, b.r, b.r, g);
+                ctx.fillStyle = '#e6c469';
+                ctx.fillRect(-2, 4.5, 4, 3);
+                oval(ctx, -b.r * 0.35, cy - b.r * 0.4, b.r * 0.2, b.r * 0.14, 'rgba(255,255,255,0.85)', -0.6);
+                ctx.restore();
+            });
+        }
+
+        function drawStar() {
+            const pulse = 1 + Math.sin(now * 2) * 0.05;
+            ctx.save();
+            ctx.translate(0, -440);
+            ctx.globalCompositeOperation = 'lighter';
+            glow(ctx, 0, 0, 85 * pulse, WARM, 0.75);
+            ctx.save();
+            ctx.rotate(now * 0.12);
+            for (let i = 0; i < 8; i++) {
+                ctx.rotate(TAU / 8);
+                ctx.fillStyle = 'rgba(255,225,150,0.13)';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(-4, -65 * pulse);
+                ctx.lineTo(4, -65 * pulse);
+                ctx.fill();
+            }
+            ctx.restore();
+            ctx.globalCompositeOperation = 'source-over';
+            // هر پر ستاره دو وجه روشن و تیره دارد
+            for (let i = 0; i < 5; i++) {
+                const a = -Math.PI / 2 + i * TAU / 5;
+                [[-1, '#fff0b4'], [1, '#eeab35']].forEach(([side, color]) => {
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(Math.cos(a) * 25 * pulse, Math.sin(a) * 25 * pulse);
+                    ctx.lineTo(Math.cos(a + side * TAU / 10) * 10.5, Math.sin(a + side * TAU / 10) * 10.5);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+            }
+            ctx.restore();
+        }
+
+        // ---------- هدایا ----------
+        function makeGifts() {
+            // x, y, عرض, ارتفاع, رنگ جعبه, رنگ روبان
+            gifts = [
+                [-122, 4, 54, 44, '#b8263a', '#ffe0a0'], [112, 5, 60, 48, '#1f6b54', '#f7e7c6'],
+                [-62, 14, 46, 58, '#2c6391', '#f4f8fb'], [56, 16, 50, 36, '#d9a037', '#a81f33'],
+                [-8, 24, 62, 34, '#f1e8d6', '#b8263a'], [-98, 30, 40, 28, '#3d8a6b', '#ffd479'], [96, 32, 42, 30, '#963055', '#ffe9ee']
+            ].map(([x, y, w, h, color, ribbon]) => ({ x, y, w, h, color, ribbon, open: 0 }));
+        }
+
+        function drawGift(g) {
+            const { x, y, w, h, color, ribbon } = g;
+            const lift = Math.sin(g.open * Math.PI);
+            const lid = Math.min(10, h * 0.25);
+            ctx.save();
+            ctx.translate(x, y - lift * 8);
+            oval(ctx, 0, lift * 8, w * 0.6, 5, 'rgba(50,85,115,0.3)');
+            ctx.fillStyle = color;
+            ctx.fillRect(-w / 2, -h, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.2)';
+            ctx.fillRect(w * 0.28, -h, w * 0.22, h);
+            ctx.fillStyle = ribbon;
+            ctx.fillRect(-w * 0.08, -h, w * 0.16, h);
+            if (lift > 0) {
+                ctx.globalCompositeOperation = 'lighter';
+                glow(ctx, 0, -h, w, WARM, lift * 0.9);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            // در جعبه و پاپیون
+            ctx.translate(0, -h - lift * 32);
+            ctx.rotate(lift * 0.3);
+            ctx.fillStyle = color;
+            ctx.fillRect(-w / 2 - 3, -lid / 2, w + 6, lid);
+            ctx.fillStyle = 'rgba(255,255,255,0.16)';
+            ctx.fillRect(-w / 2 - 3, -lid / 2, w + 6, lid * 0.4);
+            ctx.fillStyle = ribbon;
+            ctx.fillRect(-w * 0.08, -lid / 2, w * 0.16, lid);
+            [-1, 1].forEach(q => {
+                ctx.beginPath();
+                ctx.moveTo(0, -lid / 2);
+                ctx.bezierCurveTo(q * 6, -lid / 2 - 17, q * 23, -lid / 2 - 13, q * 17, -lid / 2 - 3);
+                ctx.quadraticCurveTo(q * 10, -lid / 2 + 1, 0, -lid / 2);
+                ctx.fill();
+            });
+            oval(ctx, 0, -lid / 2 - 2, 4, 3.5, ribbon);
+            ctx.restore();
+        }
+
+        // ---------- آدم‌برفی و چراغ خیابان ----------
+        function drawSnowman(hop) {
+            const ball = (x, y, r) => {
+                const g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.2, x, y, r);
+                g.addColorStop(0, '#ffffff');
+                g.addColorStop(0.7, '#e3eff6');
+                g.addColorStop(1, '#a9c6d8');
+                oval(ctx, x, y, r, r * 0.95, g);
+            };
+            const arm = (x, y, angle) => {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                stroke(ctx, '#5b3a28', 3, p => {
+                    p.moveTo(0, 0); p.lineTo(36, 0);
+                    p.moveTo(26, 0); p.lineTo(35, -9);
+                    p.moveTo(26, 0); p.lineTo(36, 8);
+                });
+                ctx.restore();
+            };
+            ctx.save();
+            oval(ctx, 0, 2, 44, 8, 'rgba(50,85,115,0.28)');
+            ctx.translate(0, -hop * 26);
+            ctx.lineCap = 'round';
+            arm(-24, -78, Math.PI - 0.35);
+            ball(0, -30, 35);
+            ball(0, -80, 26);
+            arm(22, -84, -0.75 + Math.sin(now * 3.2) * 0.3);
+            [-92, -80, -68].forEach(y => oval(ctx, 2, y, 2.6, 2.6, '#263640'));
+            ctx.save();
+            ctx.translate(0, -98);
+            ctx.rotate(Math.sin(now * 1.1) * 0.05);
+            ball(0, -20, 20);
+            // چشم‌ها هر چند ثانیه پلک می‌زنند
+            const blink = now % 4 < 0.13 ? 0.15 : 1;
+            [-7, 6].forEach(x => oval(ctx, x, -25, 2.4, 2.9 * blink, '#1d2a33'));
+            ctx.fillStyle = '#f0883a';
+            ctx.beginPath();
+            ctx.moveTo(-2, -21); ctx.lineTo(-23, -16); ctx.lineTo(-1, -15);
+            ctx.fill();
+            stroke(ctx, '#1d2a33', 1.6, p => p.arc(1, -15, 8, 0.35, 2));
+            // کلاه با پرش آدم‌برفی بالا می‌رود
+            ctx.translate(0, -35 - hop * 14);
+            ctx.rotate(-0.1 + hop * 0.25);
+            ctx.fillStyle = '#22303d';
+            ctx.fillRect(-15, -27, 30, 28);
+            oval(ctx, 0, 1, 24, 4, '#22303d');
+            ctx.fillStyle = '#b8263a';
+            ctx.fillRect(-15, -7, 30, 6);
+            ctx.restore();
+            // شال با باد موج می‌خورد
+            const flap = Math.sin(now * 3) * 5 + gust * 6;
+            stroke(ctx, '#b8263a', 9, p => { p.moveTo(-18, -101); p.quadraticCurveTo(0, -91, 18, -101); });
+            stroke(ctx, '#b8263a', 8, p => { p.moveTo(13, -97); p.quadraticCurveTo(22 + flap * 0.4, -82, 20 + flap, -64); });
+            stroke(ctx, '#f7e7c6', 2, p => { p.moveTo(16 + flap * 0.7, -71); p.lineTo(23 + flap * 0.7, -71); });
+            ctx.restore();
+        }
+
+        function drawLamp() {
+            const flicker = 0.9 + Math.sin(now * 9) * 0.03 + Math.sin(now * 23) * 0.03;
+            ctx.save();
+            ctx.translate(cx + lampX * S, baseY + 4 * S);
+            ctx.scale(S, S);
+            ctx.save();
+            ctx.scale(1, 0.25);
+            glow(ctx, 0, 0, 120, '255,190,95', 0.5 * flicker);
+            ctx.restore();
+            ctx.fillStyle = '#1d2d38';
+            ctx.fillRect(-3, -170, 6, 170);
+            ctx.fillRect(-8, -14, 16, 14);
+            ctx.fillRect(-6, -100, 12, 4);
+            ctx.fillStyle = '#ffe2a1';
+            ctx.beginPath();
+            ctx.moveTo(-9, -172); ctx.lineTo(-14, -204); ctx.lineTo(14, -204); ctx.lineTo(9, -172);
+            ctx.fill();
+            stroke(ctx, '#1d2d38', 2.5, p => {
+                p.moveTo(-9, -172); p.lineTo(-14, -204); p.lineTo(14, -204); p.lineTo(9, -172);
+                p.closePath(); p.moveTo(0, -172); p.lineTo(0, -204);
+            });
+            ctx.fillStyle = '#1d2d38';
+            ctx.beginPath();
+            ctx.moveTo(-18, -204); ctx.lineTo(0, -222); ctx.lineTo(18, -204);
+            ctx.fill();
+            ctx.fillStyle = '#f4fafc';
+            ctx.beginPath();
+            ctx.moveTo(-16, -207); ctx.quadraticCurveTo(0, -234, 16, -207); ctx.quadraticCurveTo(0, -213, -16, -207);
+            ctx.fill();
+            // حلقه گل
+            stroke(ctx, '#2b7256', 6, p => p.arc(0, -135, 13, 0, TAU));
+            for (let i = 0; i < 6; i++) oval(ctx, Math.cos(i) * 13, -135 + Math.sin(i) * 13, 2, 2, '#e8475a');
+            oval(ctx, -5, -121, 6, 4, '#b8263a', 0.5);
+            oval(ctx, 5, -121, 6, 4, '#b8263a', -0.5);
+            ctx.globalCompositeOperation = 'lighter';
+            glow(ctx, 0, -188, 75, '255,200,110', 0.75 * flicker);
+            ctx.restore();
+        }
+
+        // ---------- فندق‌شکن، آدمک زنجبیلی، آب‌نبات عصایی ----------
+        function drawNutcracker(hop) {
+            ctx.save();
+            oval(ctx, 0, 2, 26, 6, 'rgba(50,85,115,0.28)');
+            ctx.translate(0, -hop * 14);
+            ctx.fillStyle = '#f4efe2';
+            ctx.fillRect(-13, -42, 11, 26); ctx.fillRect(2, -42, 11, 26);
+            ctx.fillStyle = '#1d2630';
+            ctx.fillRect(-15, -20, 13, 20); ctx.fillRect(2, -20, 13, 20);
+            // بازوها و کت
+            ctx.fillStyle = '#9c1c30';
+            ctx.fillRect(-25, -80, 9, 34); ctx.fillRect(16, -80, 9, 34);
+            oval(ctx, -20.5, -44, 5, 5, '#f4efe2');
+            oval(ctx, 20.5, -44, 5, 5, '#f4efe2');
+            ctx.fillStyle = '#c8283c';
+            ctx.fillRect(-17, -84, 34, 46);
+            ctx.fillStyle = '#1d2630';
+            ctx.fillRect(-17, -54, 34, 5);
+            ctx.fillStyle = '#ffd479';
+            ctx.fillRect(-4, -55.5, 8, 8);
+            [-78, -70, -62].forEach(y => {
+                ctx.fillRect(-11, y, 22, 1.6);
+                oval(ctx, -11, y + 1, 2, 2, '#ffd479');
+                oval(ctx, 11, y + 1, 2, 2, '#ffd479');
+            });
+            oval(ctx, -20, -82, 8, 4, '#ffd479');
+            oval(ctx, 20, -82, 8, 4, '#ffd479');
+            // سر؛ با کلیک فک باز و بسته می‌شود
+            const jaw = 2 + Math.abs(Math.sin(hop * 9)) * 5;
+            ctx.fillStyle = '#f3c7a2';
+            ctx.fillRect(-13, -110, 26, 27);
+            ctx.fillStyle = '#5d1a1e';
+            ctx.fillRect(-7, -94, 14, jaw + 3);
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(-6, -94, 12, 2.5);
+            ctx.beginPath();
+            ctx.moveTo(-9, -91 + jaw); ctx.lineTo(9, -91 + jaw); ctx.lineTo(0, -74 + jaw);
+            ctx.fill();
+            oval(ctx, -5, -97, 6, 2.2, '#fff', -0.2);
+            oval(ctx, 5, -97, 6, 2.2, '#fff', 0.2);
+            oval(ctx, 0, -100, 2.6, 2.8, '#e59a7c');
+            oval(ctx, -6, -104, 2, 2.4, '#1d2630');
+            oval(ctx, 6, -104, 2, 2.4, '#1d2630');
+            oval(ctx, -14, -98, 3.5, 9, '#fff');
+            oval(ctx, 14, -98, 3.5, 9, '#fff');
+            ctx.fillStyle = '#1d2630';
+            ctx.fillRect(-15, -137, 30, 28);
+            ctx.fillStyle = '#ffd479';
+            ctx.fillRect(-16, -112, 32, 4); ctx.fillRect(-15, -138, 30, 3);
+            oval(ctx, 0, -123, 5, 6, '#ffd479');
+            oval(ctx, 0, -143, 4.5, 7, '#c8283c');
+            ctx.restore();
+        }
+
+        function gingerbread(bow, phase) {
+            return hop => {
+                ctx.save();
+                oval(ctx, 0, 1, 18, 4, 'rgba(50,85,115,0.28)');
+                ctx.translate(0, -hop * 24);
+                ctx.rotate(Math.sin(now * 2.4 + phase) * 0.07);
+                ctx.lineCap = 'round';
+                const limbs = p => {
+                    p.moveTo(0, -24); p.lineTo(-9, -7);
+                    p.moveTo(0, -24); p.lineTo(9, -7);
+                    p.moveTo(0, -35); p.lineTo(-18, -37 - hop * 14);
+                    p.moveTo(0, -35); p.lineTo(18, -37 - hop * 14);
+                };
+                stroke(ctx, '#8a4f25', 14, limbs);
+                oval(ctx, 0, -28, 12, 15, '#8a4f25');
+                oval(ctx, 0, -54, 15, 14.5, '#8a4f25');
+                stroke(ctx, '#bd7a3f', 11, limbs);
+                oval(ctx, 0, -28, 10.5, 13.5, '#bd7a3f');
+                oval(ctx, 0, -54, 13.5, 13, '#bd7a3f');
+                // تزئین خامه‌ای
+                stroke(ctx, '#fff6e6', 1.8, p => {
+                    p.moveTo(-13, -10); p.lineTo(-8, -6); p.moveTo(13, -10); p.lineTo(8, -6);
+                    p.moveTo(8, -52); p.arc(0, -52, 8, 0, Math.PI);
+                });
+                oval(ctx, -5, -57, 1.9, 2.3, '#3a1f10');
+                oval(ctx, 5, -57, 1.9, 2.3, '#3a1f10');
+                oval(ctx, 0, -29, 2.2, 2.2, '#fff6e6');
+                oval(ctx, 0, -21, 2.2, 2.2, '#fff6e6');
+                oval(ctx, -5, -39, 5, 3, bow, 0.4);
+                oval(ctx, 5, -39, 5, 3, bow, -0.4);
+                ctx.restore();
+            };
+        }
+
+        function drawCane(hop) {
+            ctx.save();
+            oval(ctx, 0, 1, 12, 3, 'rgba(50,85,115,0.28)');
+            ctx.rotate(Math.sin(hop * 12) * 0.15);
+            const path = p => { p.moveTo(0, 0); p.lineTo(0, -60); p.arc(13, -60, 13, Math.PI, TAU); p.lineTo(26, -54); };
+            stroke(ctx, '#fffaf2', 10, path);
+            ctx.setLineDash([7, 8]);
+            stroke(ctx, '#d02b3f', 10, path);
+            ctx.setLineDash([]);
+            oval(ctx, -7, -36, 7, 4.5, '#24795a', 0.4);
+            oval(ctx, 7, -36, 7, 4.5, '#24795a', -0.4);
+            oval(ctx, 0, -36, 3, 3, '#ffd479');
+            ctx.restore();
+        }
+
+        // جای اشیا بر حسب واحد درخت؛ روی صفحه باریک جلوی درخت جمع می‌شوند
+        function makeFigures() {
+            const half = W / 2 / S;
+            const low = Math.min(150, (H - baseY - 68) / S); // بالای دکمه موسیقی
+            const list = compact ? [
+                [drawCane, -274, 62, 1, 34, 76], [drawNutcracker, -212, Math.min(125, low), 0.85, 56, 150],
+                [gingerbread('#c8283c', 0), -105, low, 0.95, 46, 72], [gingerbread('#24795a', 2), 70, low, 0.95, 46, 72],
+                [drawCane, -30, low, 0.8, 34, 76], [drawSnowman, 205, Math.min(125, low), 0.95, 96, 170]
+            ] : [
+                [drawSnowman, 300, 14, 1, 96, 170], [drawNutcracker, -372, 24, 1, 56, 150],
+                [gingerbread('#c8283c', 0), 392, 24, 1, 46, 72], [gingerbread('#24795a', 2), 440, 32, 1, 46, 72],
+                [drawCane, -440, 34, 1, 34, 76], [drawCane, -325, 44, 0.9, 34, 76], [drawCane, 350, 46, 0.9, 34, 76], [drawCane, 500, 30, 1, 34, 76]
+            ];
+            figures = list
+                .map(([paint, x, y, k, w, h]) => ({ paint, x, y, k, w, h, hop: 0 }))
+                .filter(p => Math.abs(p.x) + p.w * p.k / 2 + shift / S < half)
+                .sort((a, b) => a.y - b.y);
+        }
+
+        function drawFigures() {
+            figures.forEach(p => {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.scale(p.k, p.k);
+                p.paint(Math.sin(p.hop * Math.PI));
+                ctx.restore();
+            });
+        }
+
+        // ---------- قطار اسباب‌بازی دور درخت ----------
+        const TRACK = { y: 12, ry: 48 };
+        const trackX = () => compact ? 188 : 215;
+        const trainAngle = () => now * 0.32 + 1.2;
+
+        function drawTrack() {
+            const rx = trackX();
+            for (let i = 0; i < 72; i++) {
+                const c = Math.cos(i / 72 * TAU), n = Math.sin(i / 72 * TAU);
+                stroke(ctx, '#8b6a52', 3, p => {
+                    p.moveTo(c * (rx - 9), TRACK.y + n * (TRACK.ry - 4));
+                    p.lineTo(c * (rx + 9), TRACK.y + n * (TRACK.ry + 4));
+                });
+            }
+            [-5, 5].forEach(d => stroke(ctx, '#5d7180', 1.6, p => p.ellipse(0, TRACK.y, rx + d, TRACK.ry + d * 0.45, 0, 0, TAU)));
+        }
+
+        // جعبه‌ای که با چرخش، پهلو و سرِ آن به نسبت درست دیده می‌شود
+        function trainBox(a, along, length, depth, bottom, height, side, end) {
+            const hx = -Math.sin(a), hy = Math.cos(a);
+            const sw = length * Math.abs(hx), ew = depth * Math.abs(hy), left = along * hx - (sw + ew) / 2;
+            const endRight = hx * hy > 0;
+            ctx.fillStyle = side;
+            ctx.fillRect(endRight ? left : left + ew, bottom - height, sw, height);
+            ctx.fillStyle = end;
+            ctx.fillRect(endRight ? left + sw : left, bottom - height, ew, height);
+        }
+
+        function drawTrain(front) {
+            const rx = trackX(), head = trainAngle();
+            const at = a => [Math.cos(a) * rx, TRACK.y + Math.sin(a) * TRACK.ry];
+            const cars = [0, 1, 2, 3].map(i => ({ i, a: head - i * 0.185 * 215 / rx }))
+                .filter(c => (Math.sin(c.a) > 0) === front)
+                .sort((p, q) => Math.sin(p.a) - Math.sin(q.a));
+            cars.forEach(({ i, a }) => {
+                const [x, y] = at(a), hx = -Math.sin(a);
+                ctx.save();
+                ctx.translate(x, y);
+                [-9, 9].forEach(d => oval(ctx, d * hx, -4, 1.5 + 3.5 * Math.abs(hx), 5, '#22303a'));
+                if (i === 0) {
+                    trainBox(a, 0, 33, 18, -5, 13, '#c8283c', '#8f1a2c');
+                    trainBox(a, -9, 14, 19, -18, 15, '#24795a', '#185640');
+                    trainBox(a, -9, 19, 23, -32, 4, '#ffd479', '#d9a94a');
+                    trainBox(a, -9, 7, 10, -22, 7, '#ffe9b0', '#ffe9b0');
+                    trainBox(a, 10, 6, 6, -18, 12, '#22303a', '#16212a');
+                    trainBox(a, 10, 9, 9, -29, 3, '#ffd479', '#d9a94a');
+                    if (Math.cos(a) > 0) {
+                        ctx.globalCompositeOperation = 'lighter';
+                        glow(ctx, 16 * hx, -13, 16, WARM, 0.8 * Math.cos(a) + 0.2);
+                        ctx.globalCompositeOperation = 'source-over';
+                    }
+                } else {
+                    // بار واگن‌ها: هدیه، گوی، کاج کوچک
+                    if (i === 1) {
+                        trainBox(a, 0, 17, 13, -18, 14, '#ffd479', '#d9a94a');
+                        trainBox(a, 0, 4, 13.5, -18, 14, '#b8263a', '#b8263a');
+                    } else if (i === 2) {
+                        oval(ctx, -7 * hx, -22, 6.5, 6.5, '#c8283c');
+                        oval(ctx, 7 * hx, -22, 6.5, 6.5, '#e2ac3c');
+                        oval(ctx, -7 * hx - 2, -24, 1.6, 1.4, '#fff');
+                    } else pine(ctx, 0, -14, 34, '#1f6b4c', 'rgba(240,248,252,0.8)');
+                    const paint = [null, ['#2c6391', '#1d4466'], ['#24795a', '#185640'], ['#963055', '#6b1f3b']][i];
+                    trainBox(a, 0, 31, 18, -5, 13, paint[0], paint[1]);
+                    trainBox(a, 0, 32, 19, -16, 2.5, '#ffd479', '#d9a94a');
+                }
+                ctx.restore();
+            });
+            // بخار لوکوموتیو
+            if ((Math.sin(head) > 0) === front) {
+                for (let j = 0; j < 5; j++) {
+                    const age = (now * 0.7 + j / 5) % 1;
+                    const a = head - age * 0.32, [x, y] = at(a);
+                    glow(ctx, x - 10 * Math.sin(a), y - 34 - age * 26, 7 + age * 13, '245,250,253', (1 - age) * 0.65);
+                }
+            }
+        }
+
+        // ---------- ریسه چراغ بالای صفحه ----------
+        function drawGarland() {
+            const swags = Math.max(2, Math.round(W / 210)), span = W / swags, sag = Math.min(18, H * 0.03);
+            const y = u => -2 + 4 * sag * u * (1 - u);
+            stroke(ctx, '#173d36', 2, p => {
+                for (let i = 0; i < swags; i++) {
+                    p.moveTo(i * span, -2);
+                    p.quadraticCurveTo((i + 0.5) * span, -2 + sag * 2, (i + 1) * span, -2);
+                }
+            });
+            for (let i = 0; i < swags * 6; i++) {
+                const u = (i % 6 + 0.5) / 6, x = (Math.floor(i / 6) + u) * span, by = y(u) + 5;
+                const rgb = lightMode === 1 ? WARM : BULBS[i % BULBS.length];
+                const power = lightMode === 2 ? Math.max(0.2, Math.sin(now * 3.5 - i * 0.6)) : 0.8 + 0.2 * Math.sin(now * 1.8 + i * 2.1);
+                ctx.globalCompositeOperation = 'lighter';
+                glow(ctx, x, by, 17, rgb, power * 0.7);
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = '#173d36';
+                ctx.fillRect(x - 2, by - 6, 4, 4);
+                ctx.globalAlpha = 0.5 + power * 0.5;
+                oval(ctx, x, by + 1, 3.2, 4.6, `rgb(${rgb})`);
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        // ---------- گوزن‌ها و سورتمه ----------
+        function leg(x, y, phase, color) {
+            const hip = Math.PI / 2 - Math.sin(phase) * 0.75;
+            const knee = hip + 0.35 + Math.max(0, Math.cos(phase)) * 0.95;
+            const kx = x + Math.cos(hip) * 13, ky = y + Math.sin(hip) * 13;
+            const fx = kx + Math.cos(knee) * 14, fy = ky + Math.sin(knee) * 14;
+            stroke(ctx, color, 4.6, p => { p.moveTo(x, y); p.lineTo(kx, ky); });
+            stroke(ctx, color, 3, p => { p.moveTo(kx, ky); p.lineTo(fx, fy); });
+            oval(ctx, fx, fy, 2.4, 1.9, '#2b1a13');
+        }
+
+        function reindeer(phase, leader) {
+            const coat = '#93603d', dark = '#6b4229', pale = '#d9b690';
+            // پاهای دورتر تیره‌ترند
+            leg(15, 5, phase + 0.6, dark);
+            leg(-19, 4, phase + Math.PI + 0.6, dark);
+            oval(ctx, -28, -7, 6, 3.5, pale, -0.6);
+            oval(ctx, -2, 0, 27, 11.5, coat);
+            oval(ctx, -17, -1, 12, 12, coat);
+            oval(ctx, 16, -1, 13, 12.5, coat);
+            oval(ctx, -1, 7, 18, 4, pale);
+            ctx.fillStyle = coat;
+            ctx.beginPath();
+            ctx.moveTo(12, -11);
+            ctx.quadraticCurveTo(25, -18, 30, -36);
+            ctx.lineTo(41, -28);
+            ctx.quadraticCurveTo(34, -10, 27, 3);
+            ctx.fill();
+            oval(ctx, 27, -7, 5, 9, pale, 0.45);
+            const antler = (shift, color) => stroke(ctx, color, 2.3, p => {
+                p.moveTo(33 + shift, -38);
+                p.bezierCurveTo(25 + shift, -46, 21 + shift, -55, 26 + shift, -66);
+                p.moveTo(25 + shift, -49); p.lineTo(35 + shift, -58);
+                p.moveTo(24 + shift, -55); p.lineTo(15 + shift, -63);
+            });
+            antler(4, '#a98a62');
+            oval(ctx, 29, -38, 6.5, 2.8, dark, 0.45);
+            oval(ctx, 38, -33, 10, 7, coat, 0.35);
+            oval(ctx, 46, -29, 6, 4.5, pale, 0.3);
+            oval(ctx, 40, -35, 1.6, 1.9, '#1c120d');
+            antler(0, '#d3b588');
+            if (leader) {
+                ctx.globalCompositeOperation = 'lighter';
+                glow(ctx, 51, -30, 22, '255,60,50', 0.75 + Math.sin(now * 4) * 0.2);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            oval(ctx, 51, -30, leader ? 3.6 : 2.4, leader ? 3.4 : 2.1, leader ? '#ff4038' : '#2b1a13');
+            // افسار و زنگوله
+            stroke(ctx, '#b8263a', 3.2, p => {
+                p.moveTo(6, -11); p.quadraticCurveTo(11, 2, 7, 11);
+                p.moveTo(21, -18); p.quadraticCurveTo(30, -10, 37, -14);
+            });
+            [[25, -13], [31, -11], [10, -2]].forEach(([x, y]) => oval(ctx, x, y, 2, 2, '#ffd479'));
+            leg(19, 6, phase, coat);
+            leg(-16, 5, phase + Math.PI, coat);
+        }
+
+        function sleigh() {
+            // کیسه هدایا
+            oval(ctx, -29, -38, 21, 24, '#8a5a35');
+            oval(ctx, -34, -44, 10, 12, 'rgba(255,220,170,0.16)');
+            ctx.fillStyle = '#2c6391'; ctx.fillRect(-42, -70, 15, 14);
+            ctx.fillStyle = '#1f7a5c'; ctx.fillRect(-27, -66, 13, 12);
+            ctx.fillStyle = '#ffd479'; ctx.fillRect(-36, -70, 3, 14); ctx.fillRect(-22, -66, 3, 12);
+
+            // بابانوئل
+            ctx.save();
+            ctx.translate(7, -6);
+            const wave = Math.sin(now * 5) * 0.28;
+            ctx.save();
+            ctx.translate(-9, -28);
+            ctx.rotate(-2.1 + wave);
+            stroke(ctx, '#a81f33', 9, p => { p.moveTo(0, 0); p.lineTo(20, 0); });
+            stroke(ctx, '#fff', 9, p => { p.moveTo(20, 0); p.lineTo(21, 0); });
+            oval(ctx, 27, 0, 5.5, 5, '#24443a');
+            ctx.restore();
+            oval(ctx, 0, -16, 18, 21, '#c8283c');
+            ctx.fillStyle = '#fff'; ctx.fillRect(-2.5, -36, 5, 34);
+            ctx.fillStyle = '#231a18'; ctx.fillRect(-18, -14, 36, 6);
+            ctx.fillStyle = '#ffd479'; ctx.fillRect(-4.5, -15.5, 9, 9);
+            oval(ctx, 2, -44, 11, 11, '#f6c9a5');
+            oval(ctx, 4, -36, 12, 10, '#fff');
+            oval(ctx, 3, -29, 8, 7, '#fff');
+            oval(ctx, 6, -40.5, 6, 2.6, '#f2f2ee');
+            oval(ctx, 9, -44, 3, 2.6, '#ee9478');
+            oval(ctx, 2, -47, 1.4, 1.7, '#231a18');
+            oval(ctx, 8, -47, 1.4, 1.7, '#231a18');
+            const flop = Math.sin(now * 6) * 3;
+            ctx.fillStyle = '#c8283c';
+            ctx.beginPath();
+            ctx.moveTo(-10, -52);
+            ctx.quadraticCurveTo(-4, -73, -23, -67 + flop);
+            ctx.quadraticCurveTo(4, -83, 13, -52);
+            ctx.fill();
+            oval(ctx, -24, -66 + flop, 4.5, 4.5, '#fff');
+            stroke(ctx, '#fff', 6, p => { p.moveTo(-9, -52); p.quadraticCurveTo(2, -56, 13, -52); });
+            stroke(ctx, '#b8263a', 9, p => { p.moveTo(8, -27); p.lineTo(24, -19); });
+            oval(ctx, 28, -18, 5.5, 5, '#24443a');
+            ctx.restore();
+
+            // ریل طلایی
+            stroke(ctx, '#e3b04b', 4, p => {
+                p.moveTo(-56, 22); p.lineTo(44, 22); p.bezierCurveTo(68, 22, 74, 2, 60, 0);
+                p.moveTo(-30, 8); p.lineTo(-34, 22); p.moveTo(24, 8); p.lineTo(28, 22);
+            });
+            // بدنه
+            const paint = ctx.createLinearGradient(0, -38, 0, 10);
+            paint.addColorStop(0, '#dc3b4c');
+            paint.addColorStop(1, '#861427');
+            ctx.fillStyle = paint;
+            ctx.beginPath();
+            ctx.moveTo(-50, -34);
+            ctx.bezierCurveTo(-60, -10, -46, 10, -20, 10);
+            ctx.lineTo(30, 10);
+            ctx.bezierCurveTo(56, 10, 64, -12, 53, -26);
+            ctx.bezierCurveTo(46, -34, 36, -28, 41, -20);
+            ctx.bezierCurveTo(44, -12, 35, -7, 24, -7);
+            ctx.lineTo(0, -7);
+            ctx.bezierCurveTo(-14, -8, -14, -22, -22, -29);
+            ctx.bezierCurveTo(-30, -38, -44, -42, -50, -34);
+            ctx.fill();
+            ctx.strokeStyle = '#ffd479';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            stroke(ctx, '#ffd479', 1.6, p => { p.moveTo(-36, -8); p.bezierCurveTo(-26, 8, -16, -6, -24, -10); p.moveTo(-10, 2); p.lineTo(28, 2); });
+        }
+
+        const TEAM = [112, 188, 264, 340]; // فاصله گوزن‌ها از سورتمه
+        let flight = null, nextFlight = 1.5;
+
+        function newFlight() {
+            const depth = rand(0.62, 1);
+            flight = {
+                k: S * depth, left: Math.random() < 0.5,
+                y: H * rand(0.38, 0.47), arc: H * rand(0.05, 0.12), phase: rand(0, TAU),
+                x: 0, speed: clamp(W * 0.13, 110, 240) * depth, behind: depth < 0.82, dropAt: rand(0.2, 0.8)
+            };
+            flight.x = -420 * flight.k;
+        }
+        const flightY = (f, x) => f.y - Math.sin(clamp(x / W, 0, 1) * Math.PI) * f.arc + Math.sin(x / (170 * S) + f.phase) * 9 * S;
+        const screenX = (f, x) => f.left ? W - x : x;
+
+        function drawFlight() {
+            const f = flight;
+            if (!f) return;
+            const spots = [0, ...TEAM].map(d => {
+                const x = f.x + d * f.k;
+                return { x, y: flightY(f, x), a: Math.atan2(flightY(f, x + 5) - flightY(f, x - 5), 10) };
+            });
+            ctx.save();
+            if (f.left) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+            ctx.lineCap = 'round';
+            // طناب‌ها
+            stroke(ctx, '#d9a05a', 1.6 * f.k, p => {
+                p.moveTo(spots[0].x + 34 * f.k, spots[0].y - 24 * f.k);
+                for (let i = 1; i < spots.length; i++) {
+                    const q = spots[i], o = spots[i - 1];
+                    p.quadraticCurveTo((q.x + o.x) / 2 + 10 * f.k, (q.y + o.y) / 2 - 2 * f.k, q.x + 8 * f.k, q.y - 5 * f.k);
+                }
+            });
+            spots.forEach((p, i) => {
+                const bob = i ? Math.sin(now * 11 - i * 0.8) * 2.5 * f.k : 0;
+                ctx.save();
+                ctx.translate(p.x, p.y + bob);
+                ctx.rotate(p.a);
+                ctx.scale(f.k, f.k);
+                if (i) reindeer(now * 11 - i * 0.8, i === TEAM.length); else sleigh();
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        // ---------- ذرات ----------
+        function spark(x, y, vx, vy, life, rgb, size, gravity) {
+            if (particles.length < 900) particles.push({ x, y, vx, vy, life, max: life, rgb, size, gravity });
+        }
+        function burst(x, y, count, speed, colors, gravity = 60) {
+            for (let i = 0; i < count; i++) {
+                const a = rand(0, TAU), v = speed * Math.sqrt(Math.random());
+                spark(x, y, Math.cos(a) * v, Math.sin(a) * v, rand(0.8, 1.8), pick(colors), rand(3, 7) * S, gravity);
+            }
+        }
+        function launch(x, y) {
+            rockets.push({ x, y: H * 0.75, target: y, vy: -H * 0.75, rgb: pick(BULBS) });
+        }
+
+        // ---------- شفق قطبی ----------
+        const auroraCanvas = document.createElement('canvas');
+        auroraCanvas.width = 220;
+        auroraCanvas.height = 90;
+        const auroraCtx = auroraCanvas.getContext('2d');
+        const auroraStrips = ['86,235,175', '70,190,220', '170,120,230'].map(rgb => {
+            const c = document.createElement('canvas');
+            c.width = 1;
+            c.height = 60;
+            const q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 0, 60);
+            g.addColorStop(0, `rgba(${rgb},0)`);
+            g.addColorStop(0.75, `rgba(${rgb},0.6)`);
+            g.addColorStop(1, `rgba(${rgb},0)`);
+            q.fillStyle = g;
+            q.fillRect(0, 0, 1, 60);
+            return c;
+        });
+
+        // در اندازه کوچک رسم و سپس بزرگ می‌شود: هم نرم‌تر است و هم سبک‌تر
+        function drawAurora() {
+            auroraCtx.clearRect(0, 0, 220, 90);
+            auroraStrips.forEach((strip, b) => {
+                for (let x = 0; x < 220; x++) {
+                    const u = x / 220;
+                    const y = 12 + b * 5 + Math.sin(u * 5 + now * 0.13 + b * 2) * 12 + Math.sin(u * 13 - now * 0.2 + b) * 4;
+                    const rays = 0.6 + 0.25 * Math.sin(u * 60 + now * 0.7 + b * 3) + 0.15 * Math.sin(u * 131 - now);
+                    const veil = 0.5 + 0.5 * Math.sin(u * 4 - now * 0.1 + b * 2.4);
+                    auroraCtx.globalAlpha = clamp(rays * veil, 0, 1);
+                    auroraCtx.drawImage(strip, x, y, 1, 48 + Math.sin(u * 9 + now * 0.3) * 8);
+                }
+            });
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalAlpha = 0.55;
+            ctx.drawImage(auroraCanvas, 0, 0, W, H * 0.58);
+            ctx.globalAlpha = 1;
+            ctx.globalCompositeOperation = 'source-over';
+        }
+
+        // ---------- برف ----------
+        const crystal = document.createElement('canvas');
+        crystal.width = crystal.height = 48;
+        {
+            const g = crystal.getContext('2d');
+            g.translate(24, 24);
+            g.lineCap = 'round';
+            for (let i = 0; i < 6; i++) {
+                g.rotate(TAU / 6);
+                stroke(g, '#fff', 2, p => {
+                    p.moveTo(0, 0); p.lineTo(0, -21);
+                    p.moveTo(0, -11); p.lineTo(-6, -17);
+                    p.moveTo(0, -11); p.lineTo(6, -17);
+                });
+            }
+        }
+
+        function makeFlakes(count) {
+            flakes = Array.from({ length: count }, () => {
+                const z = Math.random() ** 2; // نزدیک‌ترها کمترند
+                return { x: rand(0, W), y: rand(0, H), z, r: 0.9 + z * 4, phase: rand(0, TAU), crystal: z > 0.45 && Math.random() < 0.6 };
+            });
+        }
+
+        function stepSnow(dt) {
+            const wind = Math.sin(now * 0.23) * 14 + Math.sin(now * 0.61) * 8 + gust * 90;
+            flakes.forEach(f => {
+                f.x += (wind * (0.4 + f.z) + Math.sin(now * 1.3 + f.phase) * 12) * dt;
+                f.y += (24 + f.z * 85) * dt;
+                if (f.y > H + 12) { f.y = -12; f.x = rand(0, W); }
+                if (f.x > W + 12) f.x = -12; else if (f.x < -12) f.x = W + 12;
+            });
+        }
+
+        function drawSnow() {
+            flakes.forEach(f => {
+                if (f.crystal) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.85;
+                    ctx.translate(f.x, f.y);
+                    ctx.rotate(now * 0.6 + f.phase);
+                    ctx.drawImage(crystal, -f.r * 2, -f.r * 2, f.r * 4, f.r * 4);
+                    ctx.restore();
+                } else {
+                    glow(ctx, f.x, f.y, f.r * 1.9, '255,255,255', 0.6 + f.z * 0.3);
+                }
+            });
+        }
+
+        // ---------- به‌روزرسانی ----------
+        function step(dt) {
+            now += dt;
+            parallax += (parallaxTarget - parallax) * Math.min(1, dt * 3);
+            gust *= Math.exp(-dt * 1.2);
+            figures.forEach(p => { p.hop = Math.max(0, p.hop - dt * 1.6); });
+            gifts.forEach(g => { g.open = Math.max(0, g.open - dt * 0.9); });
+            stepSnow(dt);
+
+            if (flight) {
+                const f = flight;
+                f.x += f.speed * dt;
+                const y = flightY(f, f.x);
+                // رد درخشان پشت سورتمه
+                if (Math.random() < dt * 45) {
+                    spark(screenX(f, f.x - 50 * f.k), y + rand(0, 24) * f.k, rand(-14, 14), rand(-6, 16), rand(0.8, 1.9), pick([WARM, '255,245,215']), rand(3, 8) * f.k, 14);
+                }
+                if (f.dropAt && f.x > W * f.dropAt) {
+                    drops.push({ x: screenX(f, f.x - 25 * f.k), y, color: pick(['#b8263a', '#1f6b54', '#2c6391']), phase: rand(0, TAU), k: f.k });
+                    f.dropAt = 0;
+                }
+                if (f.x > W + 90 * f.k) { flight = null; nextFlight = now + rand(3, 7); }
+            } else if (now > nextFlight) newFlight();
+
+            // هدیه با چتر نجات
+            drops = drops.filter(d => {
+                d.y += 62 * S * dt;
+                d.x += (Math.sin(now * 1.6 + d.phase) * 16 + gust * 40) * dt;
+                if (d.y < H * 0.83) return true;
+                burst(d.x, d.y, 34, 120 * S, [WARM, '255,255,255', ...BULBS], 80);
+                return false;
+            });
+
+            rockets = rockets.filter(r => {
+                r.y += r.vy * dt;
+                spark(r.x, r.y, rand(-8, 8), rand(10, 40), 0.5, WARM, 3 * S, 20);
+                if (r.y > r.target) return true;
+                burst(r.x, r.y, 90, 190 * S, [r.rgb, r.rgb, '255,245,220'], 55);
+                return false;
+            });
+            if (isChristmas && Math.random() < dt * 0.35) launch(rand(0.1, 0.9) * W, rand(0.15, 0.4) * H);
+
+            particles = particles.filter(p => {
+                p.life -= dt;
+                p.vy += p.gravity * dt;
+                p.vx *= 1 - dt * 0.9;
+                p.vy *= 1 - dt * 0.9;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                return p.life > 0;
+            });
+
+            // دود دودکش‌ها
+            cabins.forEach(c => {
+                if (Math.random() < dt * 2.2) smoke.push({ x: c.x + c.w * 0.26, y: c.y - c.w * 0.92, life: 5, size: c.w * 0.05 });
+            });
+            smoke = smoke.filter(p => {
+                p.life -= dt;
+                p.y -= 11 * S * dt;
+                p.x += (5 + Math.sin(now * 0.8 + p.life) * 4 + gust * 25) * dt;
+                p.size += 3.2 * S * dt;
+                return p.life > 0;
+            });
+
+            // شهاب
+            if (shooting) {
+                shooting.t += dt / 0.9;
+                if (shooting.t >= 1) { shooting = null; nextShooting = now + rand(7, 16); }
+            } else if (now > nextShooting) {
+                shooting = { x: rand(0.1, 0.8) * W, y: rand(0.04, 0.2) * H, t: 0 };
+            }
+        }
+
+        // ---------- رسم ----------
+        function draw() {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            put(sky, 0, 0);
+            drawAurora();
+            stars.forEach(s => {
+                const a = 0.45 + 0.55 * Math.sin(now * s.speed + s.phase);
+                glow(ctx, s.x, s.y, s.r * 3, '240,247,255', a);
+            });
+            if (shooting) {
+                const q = shooting, len = 130 * S, x = q.x + q.t * 260 * S, y = q.y + q.t * 100 * S;
+                const g = ctx.createLinearGradient(x, y, x - len, y - len * 0.385);
+                g.addColorStop(0, `rgba(255,255,255,${Math.sin(q.t * Math.PI)})`);
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                stroke(ctx, g, 2, p => { p.moveTo(x, y); p.lineTo(x - len, y - len * 0.385); });
+            }
+            put(mountains, -EDGE - parallax * 6, 0);
+
+            // دهکده
+            ctx.save();
+            ctx.translate(-parallax * 13, 0);
+            put(village, -EDGE, 0);
+            smoke.forEach(p => glow(ctx, p.x, p.y, p.size * 2.2, '222,233,240', Math.min(1, p.life / 3) * 0.28));
+            ctx.globalCompositeOperation = 'lighter';
+            cabins.forEach((c, i) => {
+                const f = 0.42 + Math.sin(now * 5 + i * 2) * 0.04 + Math.sin(now * 13 + i) * 0.03;
+                [-0.3, 0.3].forEach(q => glow(ctx, c.x + q * c.w, c.y - c.w * 0.24, c.w * 0.42, '255,180,80', f));
+            });
+            ctx.restore();
+
+            if (flight && flight.behind) drawFlight();
+
+            // زمین و اشیای روی آن
+            ctx.save();
+            ctx.translate(-parallax * shift, 0);
+            put(ground, -EDGE, 0);
+            glints.forEach(p => {
+                const a = Math.sin(now * 1.3 + p.phase);
+                if (a > 0.75) glow(ctx, p.x, p.y, 5, '255,255,255', (a - 0.75) * 4);
+            });
+            drawLamp();
+
+            ctx.save();
+            ctx.translate(cx, baseY);
+            ctx.scale(S, S);
+            ctx.save();
+            ctx.scale(1, 0.22);
+            oval(ctx, 0, 0, 165, 165, 'rgba(45,80,110,0.28)');
+            glow(ctx, 0, 60, 290, '255,190,95', 0.5);
+            ctx.restore();
+            drawTrack();
+            drawTrain(false);
+            ctx.save();
+            // درخت با باد کمی خم می‌شود
+            ctx.transform(1, 0, Math.sin(now * 0.7) * 0.006 - gust * 0.02, 1, 0, 0);
+            drawBulbs(false);
+            ctx.drawImage(treeArt.c, -200, -460, treeArt.w / S, treeArt.h / S);
+            drawBaubles();
+            drawBulbs(true);
+            drawStar();
+            ctx.restore();
+            gifts.forEach(drawGift);
+            drawTrain(true);
+            drawFigures();
+            ctx.restore();
+            ctx.restore();
+
+            if (flight && !flight.behind) drawFlight();
+
+            drops.forEach(d => {
+                ctx.save();
+                ctx.translate(d.x, d.y);
+                ctx.scale(d.k, d.k);
+                ctx.rotate(Math.sin(now * 1.6 + d.phase) * 0.18);
+                stroke(ctx, '#f7e7c6', 1.2, p => [-26, -9, 9, 26].forEach(x => { p.moveTo(0, -18); p.lineTo(x, -54); }));
+                ctx.fillStyle = '#c8283c';
+                ctx.beginPath();
+                ctx.arc(0, -54, 28, Math.PI, 0);
+                ctx.fill();
+                ctx.fillStyle = '#fff3dc';
+                ctx.beginPath();
+                ctx.ellipse(0, -54, 11, 28, 0, Math.PI, 0);
+                ctx.fill();
+                ctx.fillStyle = d.color; ctx.fillRect(-11, -18, 22, 20);
+                ctx.fillStyle = '#ffd479'; ctx.fillRect(-2, -18, 4, 20); ctx.fillRect(-11, -10, 22, 4);
+                ctx.restore();
+            });
+
+            ctx.globalCompositeOperation = 'lighter';
+            particles.forEach(p => {
+                const a = p.life / p.max;
+                glow(ctx, p.x, p.y, p.size * (0.6 + a * 0.6), p.rgb, a);
+            });
+            ctx.globalCompositeOperation = 'source-over';
+            drawGarland();
+            drawSnow();
+        }
+
+        // ---------- چیدمان (در شروع و تغییر اندازه) ----------
+        function layout() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            S = clamp(Math.min(W / 620, H / 850), 0.3, 1.6);
+            cx = W / 2;
+            compact = W / S < 940;
+            shift = compact ? 6 : 22;
+            baseY = H * (compact ? 0.8 : 0.86);
+            lampX = compact ? -245 : -285;
+            makeFigures();
+
+            const spots = compact ? [[0.15, 62], [0.85, 70]] : [[0.16, 92], [0.265, 70], [0.74, 76], [0.85, 100]];
+            const walls = ['#7c4c37', '#8f4a3f', '#5f5348', '#85573a'];
+            cabins = spots.map(([x, w], i) => ({ x: x * W, y: villageY(x * W) + 12 * S, w: w * S, color: walls[i] }));
+
+            sky = layer(W, H, drawSky);
+            mountains = layer(W + EDGE * 2, H, drawMountains);
+            village = layer(W + EDGE * 2, H, drawVillage);
+            ground = layer(W + EDGE * 2, H, drawGround);
+            treeArt = layer(400 * S, 480 * S, drawTree);
+
+            stars = Array.from({ length: 45 }, () => ({ x: rand(0, W), y: rand(0, H * 0.42), r: rand(0.7, 1.7), speed: rand(0.6, 2.2), phase: rand(0, TAU) }));
+            glints = Array.from({ length: 50 }, () => ({ x: rand(0, W), y: rand(H * 0.8, H), phase: rand(0, TAU) }));
+            makeFlakes(Math.round(clamp(W * H / 4200, 90, 340)));
+            particles = []; rockets = []; drops = []; smoke = [];
+            flight = null;
+            nextFlight = now + 1.5;
+            if (reducedMotion.matches) still();
+        }
+
+        // حالت کم‌تحرک: فقط یک تصویر ثابت
+        function still() {
+            newFlight();
+            flight.x = W * 0.08;
+            flight.behind = true;
+            draw();
+        }
+
+        // ---------- تعامل ----------
+        window.addEventListener('pointermove', e => {
+            parallaxTarget = e.clientX / W * 2 - 1;
+            if (lastPointerX !== null) gust = clamp(gust + (e.clientX - lastPointerX) / W * 1.2, -1, 1);
+            lastPointerX = e.clientX;
+        });
+        canvas.addEventListener('pointerleave', () => { lastPointerX = null; });
+
+        canvas.addEventListener('pointerdown', e => {
+            lastPointerX = e.clientX;
+            const x = e.clientX + parallax * shift, y = e.clientY;
+            const tx = (x - cx) / S, ty = (y - baseY) / S; // مختصات نسبت به درخت
+            const moving = !reducedMotion.matches;
+
+            const figure = [...figures].reverse().find(p => Math.abs(tx - p.x) < p.w * p.k / 2 + 4 && ty < p.y + 6 && ty > p.y - p.h * p.k);
+            // هدیه جلویی اولویت دارد
+            const gift = [...gifts].reverse().find(g => Math.abs(tx - g.x) < g.w / 2 + 5 && ty < g.y + 5 && ty > g.y - g.h - 20);
+            const height = clamp((-45 - ty) / 375, 0, 1);
+            if (figure) {
+                if (moving) figure.hop = 1;
+            } else if (gift) {
+                if (!moving) return;
+                gift.open = 1;
+                const gx = e.clientX, gy = baseY + (gift.y - gift.h) * S;
+                for (let i = 0; i < 40; i++) spark(gx, gy, rand(-90, 90) * S, rand(-330, -120) * S, rand(0.9, 1.8), pick(BULBS), rand(4, 8) * S, 260 * S);
+            } else if (Math.abs(tx) < treeR(height) + 10 && ty < 0 && ty > -475) {
+                lightMode = (lightMode + 1) % 3;
+                if (moving) burst(e.clientX, y, 28, 110 * S, [WARM, ...BULBS]);
+                else draw();
+            } else if (moving && y < H * 0.66) {
+                launch(e.clientX, y);
             }
         });
 
-        // حرکت رندوم سورتمه با بابانوئل و گوزن‌ها
-        const santaSleigh = document.getElementById('santaSleigh');
-        let isMoving = false;
-
-        function moveSantaSleigh() {
-            if (isMoving) return;
-            isMoving = true;
-
-            // انتخاب رندوم جهت حرکت
-            const fromLeft = Math.random() > 0.5;
-            const screenWidth = window.innerWidth;
-            
-            // تنظیم موقعیت شروع
-            if (fromLeft) {
-                santaSleigh.style.left = '-400px';
-                santaSleigh.style.transform = 'scaleX(1)';
-            } else {
-                santaSleigh.style.left = screenWidth + 'px';
-                santaSleigh.style.transform = 'scaleX(-1)';
-            }
-
-            // ارتفاع رندوم (40% تا 70% از صفحه)
-            const randomHeight = 40 + Math.random() * 30;
-            santaSleigh.style.bottom = randomHeight + '%';
-
-            // سرعت رندوم (5 تا 10 ثانیه)
-            const duration = 5000 + Math.random() * 5000;
-            
-            // محاسبه موقعیت پایان
-            const endPosition = fromLeft ? screenWidth + 400 : -400;
-            const startPosition = fromLeft ? -400 : screenWidth + 400;
-            
-            // انیمیشن حرکت
-            const startTime = Date.now();
-            
-            function animate() {
-                const elapsed = Date.now() - startTime;
-                const progress = elapsed / duration;
-                
-                if (progress < 1) {
-                    const currentPos = startPosition + (endPosition - startPosition) * progress;
-                    santaSleigh.style.left = currentPos + 'px';
-                    requestAnimationFrame(animate);
-                } else {
-                    isMoving = false;
-                    // زمان رندوم برای حرکت بعدی (3 تا 8 ثانیه)
-                    const nextMoveDelay = 3000 + Math.random() * 5000;
-                    setTimeout(moveSantaSleigh, nextMoveDelay);
+        let resizeTimer, lastW = 0, lastH = 0;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (window.innerWidth !== lastW || window.innerHeight !== lastH) {
+                    lastW = window.innerWidth; lastH = window.innerHeight;
+                    layout();
                 }
+            }, 150);
+        });
+
+        // ---------- شمارش معکوس ----------
+        const countdown = document.getElementById('countdown');
+        let isChristmas = false;
+        function updateCountdown() {
+            const d = new Date(), month = d.getMonth(), day = d.getDate();
+            isChristmas = month === 11 && day === 25;
+            let text;
+            if (isChristmas) text = 'Christmas Day is here!';
+            else if (month === 11 && day > 25) text = `And a happy ${d.getFullYear() + 1}!`;
+            else if (month === 0 && day <= 6) text = `Happy ${d.getFullYear()}!`;
+            else {
+                const total = Math.max(0, Math.floor((new Date(d.getFullYear(), 11, 25) - d) / 1000));
+                const two = n => String(n).padStart(2, '0');
+                const days = Math.floor(total / 86400);
+                text = `${days} ${days === 1 ? 'day' : 'days'} ${two(Math.floor(total / 3600) % 24)}:${two(Math.floor(total / 60) % 60)}:${two(total % 60)} until Christmas`;
             }
-            
-            animate();
+            if (countdown.textContent !== text) countdown.textContent = text;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ---------- موسیقی: جعبه موسیقی «Jingle Bells» (مالکیت عمومی) ----------
+        const NOTE = { G4: 392, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+        const VERSE = 'E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,';
+        const TUNE = (VERSE + 'E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,' + VERSE + 'G5 1,G5 1,F5 1,D5 1,C5 4')
+            .split(',').map(n => { const [name, beats] = n.split(' '); return [NOTE[name], Number(beats)]; });
+        const BEAT = 0.34;
+        const musicButton = document.getElementById('music');
+        let audio = null, master, playing = false, noteIndex = 0, noteTime = 0;
+
+        function chime(freq, at, volume, length) {
+            [[1, 1], [2, 0.35], [4.02, 0.12]].forEach(([mult, level]) => {
+                const osc = audio.createOscillator(), gain = audio.createGain();
+                osc.frequency.value = freq * mult;
+                gain.gain.setValueAtTime(0, at);
+                gain.gain.linearRampToValueAtTime(volume * level, at + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, at + length / mult ** 0.5);
+                osc.connect(gain).connect(master);
+                osc.start(at);
+                osc.stop(at + length + 0.05);
+            });
         }
 
-        // شروع حرکت بعد از 2 ثانیه
-        setTimeout(moveSantaSleigh, 2000);
+        // نت‌ها کمی جلوتر زمان‌بندی می‌شوند تا ریتم دقیق بماند
+        setInterval(() => {
+            if (!playing || audio.state !== 'running') return;
+            while (noteTime < audio.currentTime + 0.6) {
+                const [freq, beats] = TUNE[noteIndex];
+                chime(freq, noteTime, 0.22, 1.5);
+                if (beats >= 1.5) chime(NOTE.G4 / 2, noteTime, 0.12, 1.8);
+                noteTime += beats * BEAT;
+                noteIndex++;
+                if (noteIndex === TUNE.length) { noteIndex = 0; noteTime += BEAT * 4; }
+            }
+        }, 200);
+
+        musicButton.addEventListener('click', async () => {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)();
+                master = audio.createGain();
+                master.gain.value = 0.5;
+                master.connect(audio.destination);
+                noteTime = audio.currentTime + 0.1;
+            }
+            playing = !playing;
+            musicButton.setAttribute('aria-pressed', String(playing));
+            musicButton.textContent = playing ? 'Pause music' : 'Play music';
+            if (playing) await audio.resume(); else await audio.suspend();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!audio) return;
+            if (document.hidden) audio.suspend(); else if (playing) audio.resume();
+        });
+
+        // ---------- حلقه اصلی ----------
+        let previous = 0, slow = 0;
+        function frame(time) {
+            if (reducedMotion.matches) return;
+            const raw = (time - previous) / 1000;
+            previous = time;
+            // دستگاه کند: وضوح و تعداد برف کمتر می‌شود
+            if (raw > 0.028 && raw < 0.2) slow++; else slow = Math.max(0, slow - 1);
+            if (slow > 90 && maxDpr > 1) {
+                maxDpr = 1;
+                slow = 0;
+                layout();
+                flakes.length = Math.ceil(flakes.length / 2);
+            }
+            step(clamp(raw, 0, 0.05));
+            draw();
+            requestAnimationFrame(frame);
+        }
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches) still();
+            else requestAnimationFrame(frame);
+        });
+
+        lastW = window.innerWidth;
+        lastH = window.innerHeight;
+        makeGifts();
+        layout();
+        requestAnimationFrame(frame);
+    })();
     </script>
 </body>
 </html>

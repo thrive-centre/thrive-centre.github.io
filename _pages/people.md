@@ -162,6 +162,16 @@ phd_students:
     title: "Rami Keishk"
     excerpt: "PhD Student"
     link: ""
+  - image_path: /assets/images/people/lasun.jpg
+    alt: "Lasun Sosanya"
+    title: "Lasun Sosanya"
+    excerpt: "PhD Student"
+    link: "/people/lasun-sosanya"
+  - image_path: /assets/images/people/michael-ayeni.jpg
+    alt: "Michael Ayeni"
+    title: "Michael Ayeni"
+    excerpt: "PhD Student"
+    link: "/people/michael-ayeni"
 
 # Visiting Academics Feature Row
 visiting_academics:

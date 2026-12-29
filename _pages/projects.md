@@ -1,6 +1,8 @@
 ---
 layout: splash
 permalink: /projects/
+redirect_from:
+  - /projects/strabismus/
 title: "projects"
 excerpt: "THRIVE Projects"
 last_modified_at: 2025-05-14T11:59:26-04:00
@@ -52,14 +54,6 @@ feature_row:
     areas: "Orthopedics,Medical Imaging"
     faculty: "Massoud Zolgharni,Jin Luo"
     students: "Michael Ayeni"
-
-  - image_path: /assets/images/projects/strabismus.jpg
-    alt: "Surgical Planning for Strabismus Surgery"
-    title: "Surgical Planning for Strabismus Surgery"
-    link: "/projects/strabismus/"
-    areas: "Ophthalmology,AI"
-    faculty: "Massoud Zolgharni"
-    students: "Sina Khalili"
 
   - image_path: /assets/images/projects/istockphoto-1086330560-612x612.jpg
     alt: "Multiple Sclerosis Detection"
@@ -264,7 +258,6 @@ feature_row:
       <option value="Sama Pirkalkhoran">Sama Pirkalkhoran</option>
       <option value="Zeina Kassem">Zeina Kassem</option>
       <option value="Soroush Elyasi">Soroush Elyasi</option>
-      <option value="Sina Khalili">Sina Khalili</option>
       <option value="Lasun Sosanya">Lasun Sosanya</option>
       <option value="Michael Ayeni">Michael Ayeni</option>
       <option value="Mohammad Zeinali">Mohammad Zeinali</option>

@@ -69,7 +69,7 @@ core_members:
     title: "Eugenio Donati"
     excerpt: "**Collaborating Academic**  \nLecturer in Audio Engineering"
     link: "https://www.uwl.ac.uk/staff/eugenio-donati"
-  - image_path: /assets/images/people/placeholder.png
+  - image_path: /assets/images/people/julia-tomaszewska.jpg
     alt: "Julia Tomaszewska"
     title: "Julia Tomaszewska"
     excerpt: "**Collaborating Academic**  \nLecturer in Audio Engineering"

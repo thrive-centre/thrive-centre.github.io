@@ -8,7 +8,7 @@
         <p>{{ site.footer.contact.address }}</p>
         <p>{{ site.footer.contact.zip }}</p>
         <p>Phone: {{ site.footer.contact.phone }}</p>
-        <p>Email: <a href="mailto:{{ site.footer.contact.email }}" title="{{ site.footer.contact.email }}" target="_blank">{{ site.footer.contact.email }}</a></p>
+        <p>Email: <a href="mailto:{{ site.footer.contact.email }}" title="{{ site.footer.contact.email }}" target="_blank">{{ site.footer.contact.email }}</a>{% if site.footer.contact.email_secondary %} or <a href="mailto:{{ site.footer.contact.email_secondary }}" title="{{ site.footer.contact.email_secondary }}" target="_blank">{{ site.footer.contact.email_secondary }}</a>{% endif %}</p>
     </div>
   {% endif %}
   

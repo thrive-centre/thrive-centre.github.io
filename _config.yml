@@ -134,7 +134,8 @@ footer:
     address: "Ealing, London, W5 5RF"
     zip:
     phone: "0800 036 8888"
-    email: "info@thrive-centre.com "
+    email: "info@thrive-centre.com"
+    email_secondary: "thrive@uwl.ac.uk"
   links:
     - label: "Twitter"
       icon: "fab fa-fw fa-twitter-square"

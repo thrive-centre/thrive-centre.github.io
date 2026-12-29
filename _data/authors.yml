@@ -323,8 +323,16 @@ Lasun Sosanya:
   name        : "Lasun Sosanya"
   bio         : "PhD in Biomedical Sciences"
   avatar      : "/assets/images/people/placeholder.png"
+  links:
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/lasun-s-ab670335/"
 
 Michael Ayeni:
   name        : "Michael Ayeni"
   bio         : "PhD Student"
   avatar      : "/assets/images/people/placeholder.png"
+  links:
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/michael-jnr-ayeni-903413128/"

@@ -20,27 +20,46 @@ Osteoporotic vertebral fractures are a leading cause of disability and spinal de
 
 ## Objectives
 
-- Build deep learning models that analyse spine radiographs to assess vertebral morphology and deformation risk.
-- Incorporate clinical data such as age, prior fractures, and bone health indicators to enhance predictive power.
-- Provide interpretable outputs to assist clinicians in making proactive decisions.
+- Identify which imaging and clinical features are linked to progressive vertebral deformity.
+- Build AI models that combine spine imaging with clinical information, such as age, previous fractures and bone health.
+- Test how well the models perform across different hospitals and patient populations.
+- Provide interpretable outputs that clinicians can understand and question.
 
 ## Methodology
 
-- **Data Source**: Spine radiographs and clinical records from Bedfordshire NHS Foundation Trust and public imaging datasets.
-- **Annotation**: Vertebral height loss, shape metrics, and alignment angles will be labelled for model training.
-- **Model Development**: CNN-based architectures with temporal components to evaluate deformity progression over time.
-- **Validation**: Compare AI predictions against outcomes and traditional fracture risk calculators.
+- **Study design**: A multi-site study using existing NHS imaging and clinical records. It involves no change to patients' care.
+- **Data**: Spine X-rays, with CT and MRI where available, from the time of the fracture and from follow-up, together with relevant clinical information. Patient identifiers are removed before data are used for research.
+- **Early development**: Public spine imaging datasets have been used to test the image processing, annotation and modelling methods.
+- **Annotation**: Fracture severity, vertebral height loss, shape measurements and alignment angles will be labelled with input from radiologists.
+- **Model development**: Deep learning models for imaging will be combined with models that use clinical data. Visual explanations will show which parts of an image influence a prediction.
+- **Validation**: Predictions will be compared with patient outcomes and existing fracture risk calculators. Performance will also be checked across age, sex and ethnic groups.
 
-## Clinical Impact
+## Potential Impact
 
-The tool is expected to:
+If validated, this research could help to:
 
-- Improve early identification of high-risk patients
-- Inform decisions on bracing, monitoring, or early intervention
-- Reduce long-term disability and healthcare burden from progressive deformities
+- Identify patients at higher risk of deformity earlier
+- Inform decisions on monitoring, bracing or early intervention
+- Reduce long-term disability and pressure on health services
 
-## Collaborators
+## Clinical Partners
 
-- **PhD Candidate**: Lasun Sosanya  
+- **Lead NHS site**: [University Hospital Southampton NHS Foundation Trust](https://www.uhs.nhs.uk/), where the local principal investigator is Mr Kyriakos Giannoulis, Consultant Spinal Surgeon
+- **Planned further site**: Luton and Dunstable University Hospital, part of [Bedfordshire Hospitals NHS Foundation Trust](https://www.bedfordshirehospitals.nhs.uk/)
+
+## Approvals and Sponsorship
+
+- **Sponsor**: University of West London
+- **University ethics approval**: January 2025
+- **Health Research Authority (HRA) and Health and Care Research Wales (HCRW) approval**: December 2025 (IRAS project ID 344377)
+
+## Project Team
+
+- **PhD Student**: [Lasun Sosanya](/people/lasun-sosanya/)  
 - **Supervisors**: [Dr Jin Luo](https://www.uwl.ac.uk/staff/jin-luo), [Prof Massoud Zolgharni](https://www.uwl.ac.uk/staff/massoud-zolgharni)  
-- **Partner Institution**: Bedfordshire NHS Foundation Trust
+
+## Related Project
+
+- [Predicting MRI Need in Spinal Fractures](/projects/spinal-mri/)
+
+*This is a research project. It does not provide diagnostic interpretation or automated clinical decision-making. Any use in clinical care requires appropriate evaluation and validation.*

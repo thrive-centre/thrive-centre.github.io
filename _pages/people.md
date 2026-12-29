@@ -44,6 +44,11 @@ core_members:
     title: "Eman Alajrami"
     excerpt: "**Core Academic**  \nLecturer in Computer Science"
     link: "https://www.uwl.ac.uk/staff/eman-alajrami"
+  - image_path: /assets/images/people/Patty.PNG
+    alt: "Patricia Fernandes"
+    title: "Patricia Fernandes"
+    excerpt: "**Core Academic**"
+    link: "/people/patricia-fernandes"
   - image_path: /assets/images/people/sama.jpg
     alt: "Sama Aleshaiker"
     title: "Sama Aleshaiker"

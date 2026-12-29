@@ -19,6 +19,9 @@ Michael's research is on imaging for spinal fractures. It explores how clinical 
 # Supervisors
 [Dr Jin Luo](https://www.uwl.ac.uk/staff/jin-luo), [Professor Massoud Zolgharni](https://www.uwl.ac.uk/staff/massoud-zolgharni)
 
+# Research Projects
+- [Predicting MRI Need in Spinal Fractures](/projects/spinal-mri/)
+
 # Research Interests
 - Spinal trauma imaging
 - CT and MRI

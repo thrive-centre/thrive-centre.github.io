@@ -37,23 +37,28 @@ core_members:
   - image_path: /assets/images/people/Nasim.jpeg
     alt: "Nasim Dadashi Serej"
     title: "Nasim Dadashi Serej"
-    excerpt: "**Core Academic**  \nLecturer in Computer Science"
+    excerpt: "**Theme Leader**  \nLecturer in Computer Science"
     link: "https://www.uwl.ac.uk/staff/nasim-dadashi-serej"
   - image_path: /assets/images/people/eman.jpg
     alt: "Eman Alajrami"
     title: "Eman Alajrami"
-    excerpt: "**Core Academic**  \nLecturer in Computer Science"
+    excerpt: "**Theme Leader**  \nLecturer in Computer Science"
     link: "https://www.uwl.ac.uk/staff/eman-alajrami"
   - image_path: /assets/images/people/Patty.PNG
     alt: "Patricia Fernandes"
     title: "Patricia Fernandes"
-    excerpt: "**Core Academic**"
+    excerpt: "**Core Academic**  \nLecturer in Computer Science"
     link: "/people/patricia-fernandes"
   - image_path: /assets/images/people/sama.jpg
     alt: "Sama Aleshaiker"
     title: "Sama Aleshaiker"
-    excerpt: "**Collaborating Academic**  \nSenior Lecturer in Computer Science"
+    excerpt: "**Core Academic**  \nSenior Lecturer in Computer Science"
     link: "https://www.uwl.ac.uk/staff/sama-aleshaiker"
+  - image_path: /assets/images/people/Fang.png
+    alt: "Fang Xiao"
+    title: "Fang Xiao"
+    excerpt: "**Core Academic**  \nSenior Lecturer of Clinical Science"
+    link: "https://www.uwl.ac.uk/staff/fang-xiao"
   - image_path: /assets/images/people/AliG.jpg
     alt: "Ali Gheitasy"
     title: "Ali Gheitasy"
@@ -64,11 +69,6 @@ core_members:
     title: "Eugenio Donati"
     excerpt: "**Collaborating Academic**  \nLecturer in Audio Engineering"
     link: "https://www.uwl.ac.uk/staff/eugenio-donati"
-  - image_path: /assets/images/people/Fang.png
-    alt: "Fang Xiao"
-    title: "Fang Xiao"
-    excerpt: "**Collaborating Academic**  \nSenior Lecturer of Clinical Science"
-    link: "https://www.uwl.ac.uk/staff/fang-xiao"
   - image_path: /assets/images/people/Mayur(2).jpg
     alt: "Mayur Agrawal"
     title: "Mayur Agrawal"

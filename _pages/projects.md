@@ -45,6 +45,14 @@ feature_row:
     faculty: "Massoud Zolgharni,Jin Luo"
     students: "Lasun Sosanya"
 
+  - image_path: /assets/images/projects/spinal-mri.jpg
+    alt: "Illustration of a spine with one fractured vertebra highlighted"
+    title: "Predicting MRI Need in Spinal Fractures"
+    link: "/projects/spinal-mri/"
+    areas: "Orthopedics,Medical Imaging"
+    faculty: "Massoud Zolgharni,Jin Luo"
+    students: "Michael Ayeni"
+
   - image_path: /assets/images/projects/strabismus.jpg
     alt: "Surgical Planning for Strabismus Surgery"
     title: "Surgical Planning for Strabismus Surgery"
@@ -258,6 +266,7 @@ feature_row:
       <option value="Soroush Elyasi">Soroush Elyasi</option>
       <option value="Sina Khalili">Sina Khalili</option>
       <option value="Lasun Sosanya">Lasun Sosanya</option>
+      <option value="Michael Ayeni">Michael Ayeni</option>
       <option value="Mohammad Zeinali">Mohammad Zeinali</option>
       <option value="Alireza Alibakhshi">Alireza Alibakhshi</option>
       <option value="Nazanin Faghih Mirzaei">Nazanin Faghih Mirzaei</option>

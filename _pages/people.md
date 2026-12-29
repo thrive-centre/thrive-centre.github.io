@@ -48,7 +48,7 @@ core_members:
     alt: "Patricia Fernandes"
     title: "Patricia Fernandes"
     excerpt: "**Core Academic**  \nLecturer in Computer Science"
-    link: "/people/patricia-fernandes"
+    link: "https://www.uwl.ac.uk/staff/patricia-fernandes"
   - image_path: /assets/images/people/sama.jpg
     alt: "Sama Aleshaiker"
     title: "Sama Aleshaiker"
